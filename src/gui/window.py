@@ -585,7 +585,6 @@ class MainWindow(Adw.ApplicationWindow):
             paths = [
                 str(f.relative_to(cfg))
                 for f in cfg.rglob("*")
-                if f.is_file()
             ]
 
         return paths
@@ -611,8 +610,13 @@ class MainWindow(Adw.ApplicationWindow):
     def _show_items_dialog(self):
         self.toast_overlay.dismiss_all()
 
+        try:
+            self.flatpaks_list = self.flatpak_apps
+        except AttributeError:
+            self.flatpaks_list = None
+
         self.archive_items = self._get_archive_items()
-        self.items_dialog = itemsDialog(self, items_list=self.archive_items, flatpaks_list=self.flatpak_apps)
+        self.items_dialog = itemsDialog(self, items_list=self.archive_items, flatpaks_list=self.flatpaks_list)
         if not self.items_dialog.itemsBox.observe_children().get_n_items() == 0:
             self.items_dialog.choose(self, None, None, None)
             self.items_dialog.connect("response", self._on_items_dialog_response)

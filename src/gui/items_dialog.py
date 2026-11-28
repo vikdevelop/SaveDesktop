@@ -119,7 +119,7 @@ class itemsDialog(Adw.AlertDialog):
             self.custom_row.set_active(True)
         if self.custom_row.get_active():
             self.custom_row.add_suffix(self.custom_button)
-        if self.should_show("/Custom_Dirs"):
+        if self.should_show("Custom_Dirs/"):
             self.itemsBox.append(child=self.custom_row)
 
         self.custom_row.connect('notify::active', self._set_show_custom_button)
@@ -219,7 +219,7 @@ class itemsDialog(Adw.AlertDialog):
             self.remove_row.set_sensitive(True)
 
     def _show_custom_dirs_dialog(self, w):
-        self.CDDialog = CustomDirsDialog(self.parent)
+        self.CDDialog = CustomDirsDialog(self.parent, items_list=self.items_list)
         self.CDDialog.choose(self.parent, None, None, None)
         self.CDDialog.present(self.parent)
 

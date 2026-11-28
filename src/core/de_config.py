@@ -55,6 +55,22 @@ def safe_copytree(src: str, dst: str):
     else:
         print(f"[SKIP] Directory not found: {src}")
 
+def is_drive_mounted(target_path: Path) -> bool:
+    # It traverses the path from the destination toward the root (‘/’)
+    for parent in [target_path, *target_path.parents]:
+        # Pokud narazí na mount point jiný než kořenový adresář '/'
+        if parent.is_mount() and parent != Path("/"):
+            return True
+
+    # If the path leads to /mnt, /media, etc., but no subdirectory is a mount point,
+    # it means the disk is disconnected!
+    mount_roots = ("/mnt", "/var/mnt", "/media", "/run/media")
+    if str(target_path).startswith(mount_roots):
+        return False
+
+    # Returns True for standard paths on the system disk (e.g., /home/user)
+    return True
+
 # ------------------------
 # Special handlers
 # ------------------------
@@ -300,18 +316,25 @@ class Save:
 
         # Custom dirs
         if settings["enable-custom-dirs"]:
-            os.makedirs("Custom_Dirs", exist_ok=True)
-            for folder in settings["custom-dirs"]:
-                abs_path = Path(folder)
+            base_dst = Path("Custom_Dirs")
+            base_dst.mkdir(parents=True, exist_ok=True)
 
-                name = abs_path.name
-                input_path = Path(name)
-                dst = Path("Custom_Dirs") / input_path
+            for item in settings["custom-dirs"]:
+                # .resolve() converts any relative path to an absolute one
+                abs_path = Path(item).resolve()
 
-                if input_path.is_dir():
+                # Removes the leading ‘/’, resulting in a relative path
+                rel_path = abs_path.relative_to(abs_path.anchor)
+
+                # Now the paths will be combined correctly: Custom_Dirs/path/to/file1
+                dst = base_dst / rel_path
+
+                if abs_path.is_dir():
                     safe_copytree(str(abs_path), str(dst))
-                else:
+                elif abs_path.is_file():
                     safe_copy(str(abs_path), str(dst))
+                else:
+                    print(f"[SKIP] Path not found: {abs_path}")
 
         # DE configuration
         if environment:
@@ -395,22 +418,45 @@ class Import:
 
         # Custom dirs
         if settings["enable-custom-dirs"]:
-            if settings["custom-dirs"]:
-                for folder in settings["custom-dirs"]:
-                    name = Path(folder).expanduser().name
-                    src = Path("Custom_Dirs") / name
 
-                    if src.exists():
-                        try:
-                            safe_copytree(str(src), str(Path(folder).expanduser()))
-                        except Exception:
-                            self._create_rec_dir()
-                            safe_copytree(str(src), str(self.rec_dir / name))
-                            print(f"[WARN] The {str(src)} custom directory was saved in: {str(self.rec_dir)}")
+            base_src = Path("Custom_Dirs")
+
+            if settings["custom-dirs"]:
+                folders_list = settings["custom-dirs"]
             else:
-                self._create_rec_dir()
-                safe_copytree("Custom_Dirs", str(self.rec_dir))
-                print(f"[WARN] Custom Dirs were saved in: {str(self.rec_dir)}")
+                folders_list = [item.name for item in base_src.iterdir() if item.is_dir()]
+
+            for item in folders_list:
+                # 1. Target path (expands any ‘~’ to the home directory)
+                dst = Path(os.path.abspath(os.path.expanduser(item)))
+
+                # 2. Removes the root character (‘/’) so that the path can be correctly appended to Custom_Dirs
+                rel_path = dst.relative_to(dst.anchor)
+                src = base_src / rel_path
+
+                if src.exists():
+                    try:
+                        if not is_drive_mounted(dst):
+                            raise OSError(f"A destination drive {dst} is not mounted!")
+
+                        if src.is_dir():
+                            safe_copytree(str(src), str(dst))
+                        else:
+                            safe_copy(str(src), str(dst))
+                    except Exception as e:
+                        print(f"[ERR] Restore failed for {src}: {e}")
+                        self._create_rec_dir()
+
+                        rec_dst = Path(self.rec_dir) / rel_path
+
+                        if src.is_dir():
+                            safe_copytree(str(src), str(rec_dst))
+                        else:
+                            safe_copy(str(src), str(rec_dst))
+                        print(f"[WARN] The {src} custom item was saved in: {self.rec_dir}")
+                else:
+                    # The backup source does not exist at all (e.g., the user changed the configuration)
+                    print(f"[SKIP] Backup source not found: {src}")
 
         # DE configuration
         if environment:

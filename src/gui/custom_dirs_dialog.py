@@ -6,9 +6,10 @@ from savedesktop.globals import *
 
 # dialog for showing custom dirs
 class CustomDirsDialog(Adw.AlertDialog):
-    def __init__(self, parent):
+    def __init__(self, parent, items_list=None):
         super().__init__()
         self.parent = parent
+        self.items_list = items_list if items_list is not None else []
         self.old_settings = settings["custom-dirs"]
 
         self.subtitle = f'{_("Select custom folders and files to include in the configuration archive.")}'
@@ -26,12 +27,30 @@ class CustomDirsDialog(Adw.AlertDialog):
         self.box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=15)
         self.set_extra_child(self.box)
 
-        if not settings["custom-dirs"] == []:
+        resource = self._get_resource()
+        if not resource == []:
             self._activate_folders_list()
 
-        if settings["custom-dirs"]:
+        if resource:
             self.load_folders()
         self._show_add_section()
+
+    def _get_resource(self):
+        if settings["custom-dirs"]:
+            return settings.get_strv("custom-dirs")
+        else:
+            sorted_dirs = sorted(
+                item for item in self.items_list if item.startswith("Custom_Dirs")
+            )
+
+            result = [
+                curr
+                for i, curr in enumerate(sorted_dirs)
+                if i == len(sorted_dirs) - 1
+                or not sorted_dirs[i + 1].startswith(curr.rstrip("/") + "/")
+            ]
+
+            return result
 
     def _activate_folders_list(self):
         # listbox for showing items
@@ -133,8 +152,11 @@ class CustomDirsDialog(Adw.AlertDialog):
         while child := self.flow_box.get_first_child():
             self.flow_box.remove(child)
 
-        folders = settings.get_strv("custom-dirs")
+        folders = self._get_resource()
+
         for folder in folders:
+            folder = folder.removeprefix("Custom_Dirs")
+
             del_button = Gtk.Button.new_from_icon_name("user-trash-symbolic")
             del_button.add_css_class("destructive-action")
             del_button.set_tooltip_text(_("Remove"))
