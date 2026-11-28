@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: savedesktop\n"
 "POT-Creation-Date: 2025-09-03 19:10\n"
-"PO-Revision-Date: 2026-06-28 16:04+0000\n"
+"PO-Revision-Date: 2026-11-30 14:51+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/vikdevelop/"
 "savedesktop/et/>\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.7.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 msgid "Save"
 msgstr "Salvesta"
@@ -26,13 +26,16 @@ msgid "Set the file name"
 msgstr "Sisesta faili nimi"
 
 msgid "Reset app settings"
-msgstr ""
+msgstr "Lähtesta rakenduse seadistused"
 
 msgid ""
 "You will lose all of the app's preferences and settings (e.g. periodic "
 "saving or synchronization settings). Your existing archives, whether stored "
 "in the cloud or locally, will remain unaffected."
 msgstr ""
+"Sa kaotad kõik rakenduse eelistused ja seadistused (nt. perioodilise "
+"salvestamise või sünkroniseerimise seadistused). Sinu olemasolevad arhiivid, "
+"olgu need siis pilves või kohalikult salvestatud, jäävad muutumatuks."
 
 msgid "Select configuration items"
 msgstr "Vali seadistuse elemendid"
@@ -61,7 +64,7 @@ msgid "Extensions"
 msgstr "Lisamoodulid"
 
 msgid "System settings"
-msgstr ""
+msgstr "Süsteemi seadistused"
 
 msgid "Desktop"
 msgstr "Töölaud"
@@ -70,17 +73,17 @@ msgid "File manager bookmarks"
 msgstr "Failihalduri järjehoidjad"
 
 msgid "Custom folders and files"
-msgstr ""
+msgstr "Sinu määratud kaustade ja failide nimed"
 
 msgid ""
 "Select custom folders and files to include in the configuration archive."
-msgstr ""
+msgstr "Vali kaustad ja failid, mida tahad seadistuste arhiivi lisada."
 
 msgid "Add folder"
 msgstr "Lisa kaust"
 
 msgid "Add file"
-msgstr ""
+msgstr "Lisa fail"
 
 msgid "Remove"
 msgstr "Eemalda"
@@ -317,10 +320,10 @@ msgid "Cancel"
 msgstr "Katkesta"
 
 msgid "Save Desktop Archive"
-msgstr ""
+msgstr "Salvesta töölaua arhiivifail"
 
 msgid "This archive format is not supported."
-msgstr ""
+msgstr "See arhiivivorming pole toetatud."
 
 # Translation key: importing_config_status
 msgid ""
