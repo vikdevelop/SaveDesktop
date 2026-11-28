@@ -447,21 +447,28 @@ class Import:
 
     def import_dconf(self):
         if settings["save-system-settings"]:
-            ini_path = "./General/dconf-settings.ini" if os.path.exists("General") else "./dconf-settings.ini"
-            if os.path.exists(ini_path):
-                if flatpak:
-                    with open(ini_path, "r") as f:
-                        subprocess.run(["dconf", "load", "/"], stdin=f, check=True)
-                else:
-                    with open("temporary-profile", "w") as f:
-                        f.write("user-db:user\n")
+            path = (
+                "./General/dconf-settings.ini"
+                if os.path.exists("General")
+                else "./dconf-settings.ini"
+            )
 
-                    abs_profile_path = os.path.abspath("temporary-profile")
+            if os.path.exists(path):
+                env = os.environ.copy()
 
-                    custom_env = os.environ.copy()
-                    custom_env["DCONF_PROFILE"] = abs_profile_path
+                if not flatpak:
+                    with open("temporary-profile", "w") as profile:
+                        profile.write("user-db:user\n")
+                    env["DCONF_PROFILE"] = os.path.abspath("temporary-profile")
 
-                    with open(ini_path, "r") as f:
-                        subprocess.run(["dconf", "load", "/"], stdin=f, env=custom_env, check=True)
+                with open(path, "rb") as source:
+                    subprocess.run(
+                        ["dconf", "load", "/"],
+                        stdin=source,
+                        env=env,
+                        check=True
+                    )
+
+            print("[OK] Imported system settings")
 
             print("[OK] Imported system settings")
