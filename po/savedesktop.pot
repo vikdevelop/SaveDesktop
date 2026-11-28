@@ -1,553 +1,962 @@
-# Translation file for en
-# Generated from en.json
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
+#, fuzzy
 msgid ""
 msgstr ""
-
-"Project-Id-Version: savedesktop\n"
-"POT-Creation-Date: 2025-09-03 19:10\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 12:56+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.14-dev\n"
 
-#: src/gui/window.py
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "Save Desktop"
+msgstr ""
+
+msgid "Save your desktop configuration"
+msgstr ""
+
+msgid "Window size"
+msgstr ""
+
+msgid "Window maximization"
+msgstr ""
+
+msgid "Save icons"
+msgstr ""
+
+msgid "Save themes"
+msgstr ""
+
+msgid "Save fonts"
+msgstr ""
+
+msgid "Save backgrounds"
+msgstr ""
+
+msgid "Save GNOME, Cinnamon, or Plasma extensions"
+msgstr ""
+
+msgid "Save system settings from GSettings"
+msgstr ""
+
+msgid "Save the user desktop folder"
+msgstr ""
+
+msgid "Save the file manager bookmarks"
+msgstr ""
+
+msgid "Save installed Flatpak apps"
+msgstr ""
+
+msgid "Save data of installed Flatpak apps"
+msgstr ""
+
+msgid "Keep existing Flatpak apps and data"
+msgstr ""
+
+msgid "Select, what Flatpak applications data will be saved"
+msgstr ""
+
+msgid "Selected custom directories"
+msgstr ""
+
+msgid "Enable/Disable custom directories"
+msgstr ""
+
+msgid "Periodic saving"
+msgstr ""
+
+msgid "Folder for periodic backups"
+msgstr ""
+
+msgid "Filename text"
+msgstr ""
+
+msgid "File name format (designed to periodic saving)"
+msgstr ""
+
+msgid ""
+"Enable or disable encryption of the configuration archives in the manually "
+"mode"
+msgstr ""
+
+msgid "Disable creating an archive in the manual saving mode"
+msgstr ""
+
+msgid ""
+"Folder (originally file) for synchronization with other computers in the "
+"network"
+msgstr ""
+
+msgid "Periodic import"
+msgstr ""
+
+msgid "Enable/Disable bidirectional synchronization"
+msgstr ""
+
+msgid "Set showing the initial synchronization setup dialog"
+msgstr ""
+
+msgid "vikdevelop"
+msgstr ""
+
+msgid ""
+"Save Desktop helps you back up, restore, and synchronize your entire desktop "
+"environment with ease. It saves and imports your themes, icons, fonts, "
+"wallpapers, extensions, desktop folder, Flatpak apps and their data, as well "
+"as other desktop settings — all in one archive. Choose what to include and "
+"keep your setup consistent across devices with automatic periodic saves and "
+"synchronization."
+msgstr ""
+
+msgid "desktop backup"
+msgstr ""
+
+msgid "settings restore"
+msgstr ""
+
+msgid "backup"
+msgstr ""
+
+msgid "device synchronization"
+msgstr ""
+
+#. Add pages to the menu switcher
+#. Save configuration button
 msgid "Save"
 msgstr ""
 
-#: src/gui/templates/shortcuts_window.ui:20
-#: src/gui/window.py
-msgid "Save the current configuration"
+msgid "Import"
 msgstr ""
 
-#: src/gui/window.py
-msgid "Set the file name"
+msgid "Sync"
 msgstr ""
 
-#: src/gui/window.py
-#: src/gui/reset_dialog.py
-msgid "Reset app settings"
+msgid "Added support for Phosh DE"
 msgstr ""
 
-#: src/gui/reset_dialog.py
-msgid "You will lose all of the app's preferences and settings (e.g. periodic saving or synchronization settings). Your existing archives, whether stored in the cloud or locally, will remain unaffected."
+msgid "Added an option for selecting custom files (#550)"
+msgstr ""
+
 msgid ""
+"Added an option for reseting Save Desktop configuration to default values "
+"(#549)"
+msgstr ""
+
+msgid ""
+"Improved selection of Flatpak applications, which can now be selected even "
+"if the ~/.var/app directory is empty (#548)"
+msgstr ""
+
+msgid ""
+"Transitioned from .sd.zip to the new .sdar extension. The internal structure "
+"remains unchanged, allowing older files to be simply renamed"
+msgstr ""
+
+msgid "Added an option for opening Save Desktop archives from the file manager"
+msgstr ""
+
+msgid ""
+"Added an option to include or exclude system settings (specifically DConf "
+"and .config dirs) from the configuration"
+msgstr ""
+
+msgid ""
+"Fixed saving or importing KDE Plasma configuration by skipping an unreadable "
+"files (#563)"
+msgstr ""
+
+msgid "Fixed NotADirectoryError when saving the configuration (#555)"
+msgstr ""
+
+msgid "Added support for Niri WM and LXQt DE"
+msgstr ""
+
+msgid ""
+"Added a status window for showing the progress of Flatpak apps installation "
+"after configuration import (#521)"
+msgstr ""
+
+msgid "Excluded the KDE Connect configuration from synchronization (#533)"
+msgstr ""
+
+msgid "Updated the GNOME runtime and 7-Zip to the latest versions (#534)"
+msgstr ""
+
+msgid "New: Include custom folders in backups (#505)"
+msgstr ""
+
+msgid ""
+"Redesigned Flatpak apps selection: shows app names (not IDs) and backs up "
+"selected apps together with their user data"
+msgstr ""
+
+msgid ""
+"New: Sync selected configuration items across PCs to keep archives consistent"
+msgstr ""
+
+msgid ""
+"Updated archive structure with full backward compatibility for older backups"
+msgstr ""
+
+msgid ""
+"During import, only what is actually in the archive will be displayed in the "
+"item selection dialog"
+msgstr ""
+
+msgid "Updated translations"
+msgstr ""
+
+msgid "Fixed a bug with applying the settings from dConf (#487)"
+msgstr ""
+
+msgid ""
+"The dialog for selecting the configuration items is now located in the app's "
+"menu in the header bar, and their settings are now applied for saving, "
+"importing, and syncing mode."
+msgstr ""
+
+msgid "Added an option to exclude the file manager bookmarks (#480)"
+msgstr ""
+
+msgid ""
+"Added an option to set removing the Flatpak apps that aren't available in "
+"the configuration archive (#482)"
+msgstr ""
+
+msgid "Improved synchronization logic and added new CLI argument --sync-now."
+msgstr ""
+
+msgid "Fixed detection of newer versions of Budgie (#462)"
+msgstr ""
+
+msgid "Fixed saving configuration without creating an archive in CLI (#463)"
+msgstr ""
+
+msgid "Added support for system installations of Flatpak apps (#459)"
+msgstr ""
+
+msgid "Added notification at the start and the end of periodic saving"
+msgstr ""
+
+msgid "Transition to the Meson build system"
+msgstr ""
+
+msgid "Refactored code base"
+msgstr ""
+
+msgid ""
+"Snap support has been discontinued due to technical compatibility issues. "
+"Snap users can continue using v3.6.2-hotfix, but updates will only be "
+"provided for Flatpak or other methods."
+msgstr ""
+
+msgid ""
+"Removed the \"Use Syncthing folder instead\" from the Initial "
+"Synchronization setup dialog for GNOME-based environments"
+msgstr ""
+
+msgid ""
+"Removed the \"Manually\" option for periodic synchronization due to "
+"complications with encrypted archives"
+msgstr ""
+
+msgid "Improved support for small screens"
+msgstr ""
+
+msgid ""
+"Added an option to encrypt the periodic saving files and added support for "
+"its usage in the synchronization mode"
+msgstr ""
+
+msgid ""
+"Migrated from the *.sd.tar.gz to the *.sd.zip archive format, but for "
+"backward compatibility reasons, it will still be possible to select the "
+"first named archive format"
+msgstr ""
+
+msgid ""
+"Added support for using the syncthing folders in the synchronization mode "
+"(#392)"
+msgstr ""
+
+msgid "Fixed other minor bugs"
+msgstr ""
+
+msgid ""
+"Added dialog for the initial setting up synchronization; if you have set up "
+"synchronization before, it doesn't show"
+msgstr ""
+
+msgid ""
+"Temporarily disabled support for synchronization in the Snap environment due "
+"to unreliability"
+msgstr ""
+
+msgid "Added more keyboard shortcuts"
+msgstr ""
+
+msgid "Added support for the Hyprland window manager, thanks to @pyclicker"
+msgstr ""
+
+msgid ""
+"Fixed bugs with installation Flatpak apps in the synchronization mode and "
+"also with setting the bidirectional sync"
+msgstr ""
+
+msgid "The UI is now more adaptive on the smaller screens"
+msgstr ""
+
+msgid ""
+"Synchronisation has been redesigned from the ground up - instead of using "
+"URLs to synchronise between computers on the local network, a folder "
+"synchronised with cloud storage (using GNOME Online Accounts or Rclone) is "
+"used - find out more here: vikdevelop.github.io/SaveDesktop/wiki/"
+"synchronization/en"
+msgstr ""
+
+msgid ""
+"Added support for comparing installed Flatpak apps, which means that only "
+"apps that have not yet been installed on the system will be installed"
+msgstr ""
+
+msgid "Added option to generate password for configuration archive"
+msgstr ""
+
+msgid ""
+"Added SaveDesktop to the Flathub/Snap Beta channel, so if you want, you can "
+"participate in beta testing to prevent bugs in a future stable releases. "
+"More informations are here: github.com/vikdevelop/SaveDesktop?tab=readme-ov-"
+"file#beta-releases"
+msgstr ""
+
+msgid "Improved support for displaying possible error messages in the GUI"
+msgstr ""
+
+msgid "Other minor UI improvements"
+msgstr ""
+
+msgid ""
+"Added option to set archive protection with password (more information is "
+"available on the Github wiki)"
+msgstr ""
+
+msgid ""
+"Added option to save configuration from command-line interface (more "
+"information is also available on the Github wiki)"
+msgstr ""
+
+msgid "Added support for Deepin DE"
+msgstr ""
+
+msgid "Added support for saving Kvantum Manager and Latte dock configurations"
+msgstr ""
+
+msgid ""
+"Added option for selecting what Flatpak applications data will be included "
+"in the configuration archive; just click on the button next to the User data "
+"of installed Flatpak apps switch"
+msgstr ""
+
+msgid "Improved displaying status about saving and importing configuration"
+msgstr ""
+
+msgid ""
+"From now on, periodic saving will take place only after the first login on a "
+"given day, not after further logins on the same day"
+msgstr ""
+
+msgid ""
+"Added an option for selecting whether extensions of GNOME, KDE and Cinnamon "
+"DE should be saved or not"
+msgstr ""
+
+msgid ""
+"Added an option for selecting whether /home/user/Desktop should be saved or "
+"not"
+msgstr ""
+
+msgid "Added Ctrl+Q shortcut for closing the application"
+msgstr ""
+
+msgid "Added Ctrl+S shortcut for manually synchronization"
+msgstr ""
+
+msgid "Added Keyboard shortcuts window"
+msgstr ""
+
+msgid ""
+"The application menu in the header bar is divided into two sections (if "
+"manually synchronization is enabled)"
+msgstr ""
+
+msgid "Improved switch for including Flatpak apps in the configuration archive"
+msgstr ""
+
+msgid "Added notification about saved and imported configuration"
+msgstr ""
+
+msgid "Improved saving and importing configuration"
+msgstr ""
+
+msgid ""
+"Added support for saving user data from installed Flatpak apps. You can "
+"select if you want to save a list of installed Flatpak apps only or also "
+"save the data of your installed Flatpak apps."
+msgstr ""
+
+msgid ""
+"Added support for saving flatpaks installed in the home folder (~/.local/"
+"share/flatpak/app)"
+msgstr ""
+
+msgid ""
+"Improved selecting the sync file; you don't need to allow permission in the "
+"Flatseal app and check if the folder for the sync file is the same as the "
+"periodic saving folder"
+msgstr ""
+
+msgid ""
+"Now, there is no needing to log out of the system after selecting a "
+"different periodic saving file. A message of the necessity to log out of the "
+"system shows if you enable periodic synchronization (selecting another "
+"option instead of the \"Never\" option)"
+msgstr ""
+
+msgid ""
+"Added support for synchronization between computers in the network. "
+"Information about how it works is on the GitHub wiki"
+msgstr ""
+
+msgid ""
+"Added option for choosing file name format for periodic saving (information "
+"about how it works is available under the help button of the filename format "
+"entry)"
+msgstr ""
+
+msgid ""
+"Now, it is possible to choose items that will be included in the "
+"configuration archive. These items include icons, fonts, themes, and "
+"backgrounds."
+msgstr ""
+
+msgid "Improved menu switcher in the header bar"
+msgstr ""
+
+msgid ""
+"Now, after saving the configuration and opening the folder, the "
+"configuration file will be selected automatically, so you don't need to have "
+"difficulty searching for the configuration file in the folder."
+msgstr ""
+
+msgid "Added support for setting the filename with spaces"
+msgstr ""
+
+msgid "Added option to choosing custom folder for periodic saving"
+msgstr ""
+
+msgid ""
+"Importing a configuration from the list is now dependent on selecting a "
+"folder for periodic saving"
+msgstr ""
+
+msgid ""
+"Added option for saving installed Flatpak apps (#84) (is possible backup "
+"only flatpaks that has been installed on system)"
+msgstr ""
+
+msgid ""
+"For storing SaveDesktop app settings (such as filename, window size, etc.) "
+"is now using GSettings instead of JSON file"
+msgstr ""
+
+msgid "Added option for saving configuration to custom directory"
+msgstr ""
+
+msgid "NOTE:"
+msgstr ""
+
+msgid ""
+"You can save configuration to more or less to anything regular directory in "
+"home folder such as ~/Downloads, ~/Pictures, ~/Documents, ~/Music, etc., but "
+"if you want to save configuration e.g. on another hard drive, will be "
+"neccessary allow access in Flatseal to work correctly."
+msgstr ""
+
+msgid "Added new application icon, thanks to @bragefuglseth"
+msgstr ""
+
+msgid "Added Chinese (simplified) translations, thanks to @carrothu-cn"
+msgstr ""
+
+msgid "Fixed minor bugs"
+msgstr ""
+
+msgid ""
+"Added link to About Dialog about how periodic saving works (is possible to "
+"find it under option \"Details\")"
+msgstr ""
+
+msgid "New application design"
+msgstr ""
+
+msgid ""
+"Divided into two pages: Save current configuration and Import saved "
+"configuration"
+msgstr ""
+
+msgid "Added option for import from list"
+msgstr ""
+
+msgid ""
+"Replaced normal File Chooser Dialog with File Chooser Native: is now "
+"possible load configuration from anything directory"
+msgstr ""
+
+msgid "Added option for save Flatpak apps custom permissions"
+msgstr ""
+
+msgid "Added periodic saving (Never, Daily, Weekly and Monthly)"
+msgstr ""
+
+msgid "Added Deutsch translations, thanks to @gimplyworxs"
+msgstr ""
+
+msgid "Added support for KDE Plasma DE"
+msgstr ""
+
+msgid "Added Turkish translations, thanks to @Batmanly"
+msgstr ""
+
+msgid ""
+"Added support for drag and drop for import saved configuration (drag is "
+"working only from Downloads directory in default)"
+msgstr ""
+
+msgid "Added Spanish translations, thanks to @gallegonovato"
+msgstr ""
+
+msgid "Added Hungarian translations, thanks to @danieluhrinyi"
+msgstr ""
+
+msgid "Added Ukrainian translations, thanks to @Kefir2105"
+msgstr ""
+
+msgid "Added Norwegian (Bokmål) translations, thanks to @comradekingu"
+msgstr ""
+
+msgid "Added Indonesian translations, thanks to @sekalengrengginang"
+msgstr ""
+
+msgid "Bug fixes"
+msgstr ""
+
+msgid "Added Arabic translations, thanks to @fawaz006"
+msgstr ""
+
+msgid "Added Russian translations, thanks to @vorons"
+msgstr ""
+
+msgid "Added support for MATE DE and using GNOME in Ubuntu distribution"
+msgstr ""
+
+msgid "Added alert message about using spaces in the file name entry"
+msgstr ""
+
+msgid "Added Italian translations, thanks to @albanobattistella"
+msgstr ""
+
+msgid "Added Dutch translations, thanks to @Vistaus"
+msgstr ""
+
+msgid "Added support for Pantheon desktop environment"
+msgstr ""
+
+msgid "Added support for using GNOME on Zorin OS distribution"
+msgstr ""
+
+msgid "Added Portugalese (Brazil) translations, thanks to @fnogcps"
+msgstr ""
+
+msgid "Added French translations, thanks to tachyglossues"
+msgstr ""
+
+msgid "An error occured"
+msgstr ""
+
+msgid ""
+"<big><b>Importing configuration …</b></big>\n"
+"Importing configuration from:\n"
+"<i>{}</i>\n"
+msgstr ""
+
+msgid "Password not entered, or it's incorrect. Unable to continue."
+msgstr ""
+
+msgid "An error occurred"
+msgstr ""
+
+#. Send a notification about finished synchronization
+msgid "The configuration has been applied!"
+msgstr ""
+
+msgid "Changes will only take effect after the next login"
+msgstr ""
 
 msgid "Select configuration items"
 msgstr ""
 
-#: src/gui/items_dialog.py
-msgid "These settings are used for manual and periodic saves, imports, and synchronization."
+msgid ""
+"These settings are used for manual and periodic saves, imports, and "
+"synchronization."
 msgstr ""
 
-#: src/gui/items_dialog.py
 msgid "Icons"
 msgstr ""
 
-#: src/gui/items_dialog.py
 msgid "Themes"
 msgstr ""
 
-#: src/gui/items_dialog.py
 msgid "Fonts"
 msgstr ""
 
-#: src/gui/items_dialog.py
 msgid "Backgrounds"
 msgstr ""
 
-#: src/gui/items_dialog.py
-msgid "Extensions"
-msgstr ""
-
-#: src/gui/items_dialog.py
 msgid "System settings"
 msgstr ""
 
-#: src/gui/items_dialog.py
-msgid "Desktop"
-msgstr ""
-
-#: src/gui/items_dialog.py
 msgid "File manager bookmarks"
 msgstr ""
 
-#: src/gui/items_dialog.py
-#: src/gui/custom_dirs_dialog.py
+msgid "Desktop"
+msgstr ""
+
 msgid "Custom folders and files"
 msgstr ""
 
-#: src/gui/custom_dirs_dialog.py
-msgid "Select custom folders and files to include in the configuration archive."
-msgstr ""
-
-#: src/gui/custom_dirs_dialog.py
-msgid "Add folder"
-msgstr ""
-
-#: src/gui/custom_dirs_dialog.py
-msgid "Add file"
-msgstr ""
-
-#: src/gui/custom_dirs_dialog.py
-msgid "Remove"
-msgstr ""
-
-#: src/gui/custom_dirs_dialog.py
-msgid "<i>Since you are using Flatpak, pay attention to the path format. <b>If the selected path begins at /run/user/</b>, it would be necessary to grant access to the folder you want to select.</i>"
-msgstr ""
-
-#: src/gui/items_dialog.py
 msgid "Flatpak apps"
 msgstr ""
 
-#: src/gui/items_dialog.py
-msgid "List of installed Flatpak apps"
-msgstr ""
-
-#: src/gui/items_dialog.py
-msgid "User data of installed Flatpak apps"
-msgstr ""
-
-#: src/gui/items_dialog.py
-msgid "Select Flatpak apps"
-msgstr ""
-
-#: src/gui/items_dialog.py
-msgid "Keep existing Flatpak apps and data"
-msgstr ""
-
-#: src/gui/flatpaks_installer_window.py
-msgid "Installing your Flatpak apps..."
-msgstr ""
-
-#: src/gui/flatpaks_installer_window.py
-msgid "You can continue using your computer; everything runs in the background. Once the installation of your Flatpak apps and, if applicable, your user data is complete, a message will appear here and you’ll also see a system notification. You can also show the progress below."
-msgstr ""
-
-#: src/gui/flatpaks_installer_window.py
-msgid "Installation queue is empty. Nothing new to install."
-msgstr ""
-
-#: src/gui/flatpaks_installer_window.py
-msgid "Copying the Flatpak's user data to ~/.var/app"
-msgstr ""
-
-#: src/gui/flatpaks_installer_window.py
-msgid "✔ Copied Flatpak's user data"
-msgstr ""
-
-#: src/gui/flatpaks_installer_window.py
-msgid "Cleaning up orphaned user data..."
-msgstr ""
-
-#: src/gui/flatpaks_installer_window.py
-msgid "All useless apps and orphaned data have been removed"
-msgstr ""
-
-#: src/gui/flatpaks_installer_window.py
-msgid "Installing {count} new apps"
-msgstr ""
-
-#: src/gui/flatpaks_installer_window.py
-msgid "{app} is already available in the system."
-msgstr ""
-
-#: src/gui/flatpaks_installer_window.py
-msgid "↓ Installing {app} ({current}/{total})"
-msgstr ""
-
-#: src/gui/flatpaks_installer_window.py
-msgid "✔ Finished installing {app}"
-msgstr ""
-
-#: src/gui/flatpaks_installer_window.py
-msgid "✔ All operations have been completed successfully."
-msgstr ""
-
-#: src/gui/flatpaks_installer_window.py
-msgid "Your apps have been installed!"
-msgstr ""
-
-#: src/gui/flatpaks_installer_window.py
-msgid "This window will be closed automatically in 2 minutes."
-msgstr ""
-
-#: src/gui/templates/shortcuts_window.ui:52
-#: src/gui/more_options_dialog.py
-msgid "More options"
-msgstr ""
-
-#: src/gui/more_options_dialog.py
-msgid "Periodic saving"
-msgstr ""
-
-#: src/gui/more_options_dialog.py
-msgid "Changes will only take effect after the next login"
-msgstr ""
-
-#: src/gui/more_options_dialog.py
-msgid "Interval"
-msgstr ""
-
-#: src/gui/more_options_dialog.py
-msgid "Never"
-msgstr ""
-
-#: src/gui/more_options_dialog.py
-msgid "Daily"
-msgstr ""
-
-#: src/gui/more_options_dialog.py
-msgid "Weekly"
-msgstr ""
-
-#: src/gui/more_options_dialog.py
-msgid "Monthly"
-msgstr ""
-
-#: src/gui/more_options_dialog.py
 msgid "Learn more"
 msgstr ""
 
-#: src/gui/more_options_dialog.py
-msgid "Folder for periodic saving"
+msgid "Select Flatpak apps"
 msgstr ""
 
-#: src/gui/more_options_dialog.py
-msgid "Choose custom folder for periodic saving"
+msgid "List of installed Flatpak apps"
 msgstr ""
 
-#: src/gui/more_options_dialog.py
-msgid "Choose another folder"
+msgid "User data of installed Flatpak apps"
 msgstr ""
 
-#: src/gui/more_options_dialog.py
-msgid "File name format"
+#. add response of this dialog
+#. Create button for cancel saving configuration
+msgid "Cancel"
 msgstr ""
 
-#: src/gui/more_options_dialog.py
-#: src/gui/reset_dialog.py
+msgid "Apply"
+msgstr ""
+
+msgid "Extensions"
+msgstr ""
+
+#. Connect this dialog with MainWindow class
+msgid "More options"
+msgstr ""
+
+#. Row for showing the selected periodic saving interval
+#. # translate the periodic-saving key to the user language
+msgid "Never"
+msgstr ""
+
+msgid "Daily"
+msgstr ""
+
+msgid "Weekly"
+msgstr ""
+
+msgid "Monthly"
+msgstr ""
+
+msgid "Interval"
+msgstr ""
+
 msgid "Reset to default"
 msgstr ""
 
-#: src/gui/more_options_dialog.py
+msgid "File name format"
+msgstr ""
+
+msgid "Choose another folder"
+msgstr ""
+
+msgid "Folder for periodic saving"
+msgstr ""
+
 msgid "Password for encryption"
 msgstr ""
 
-#: src/gui/more_options_dialog.py
-msgid "Manual saving"
-msgstr ""
-
-#: src/gui/more_options_dialog.py
-msgid "Archive encryption"
-msgstr ""
-
-#: src/gui/more_options_dialog.py
-msgid ""
-"When manually saving the configuration, you will be prompted to create a password. This is useful when saving the configuration to portable media for better security of your data."
-msgstr ""
-
-#: src/gui/more_options_dialog.py
-msgid "Save the configuration without creating an archive"
-msgstr ""
-
-#: src/gui/window.py
-msgid "Create new password"
-msgstr ""
-
-#: src/gui/window.py
-msgid ""
-"Please create new password for your archive. Criteria include a length of at least 12 characters, one uppercase letter, one lowercase letter, and one special character."
-msgstr ""
-
-#: src/gui/window.py
 msgid "Generate Password"
 msgstr ""
 
-#: src/gui/window.py
-msgid "Password"
+msgid "Manual saving"
 msgstr ""
 
-#: src/gui/window.py
-msgid "Unlock the archive with a password"
+msgid "Archive encryption"
 msgstr ""
 
-#: src/gui/window.py
 msgid ""
-"Enter the password below to unlock the archive with your configuration. If you have forgotten it, you will not be able to unzip the archive and start importing your configuration."
+"When manually saving the configuration, you will be prompted to create a "
+"password. This is useful when saving the configuration to portable media for "
+"better security of your data."
 msgstr ""
 
-#: src/gui/password_checker.py
+#. Saving the configuration without archive - Adw.SwitchRow()
+msgid "Save the configuration without creating an archive"
+msgstr ""
+
+msgid "Choose custom folder for periodic saving"
+msgstr ""
+
 msgid ""
 "Please enter a password to unlock the archive for sync the configuration"
 msgstr ""
 
-#: src/gui/password_checker.py
 msgid ""
-"An encrypted archive has been selected for synchronization using the Save Desktop app. Please enter the password below to unlock it and start synchronization."
+"An encrypted archive has been selected for synchronization using the Save "
+"Desktop app. Please enter the password below to unlock it and start "
+"synchronization."
 msgstr ""
 
-#: src/gui/password_checker.py
+msgid "Password"
+msgstr ""
+
 msgid "Remember Password"
 msgstr ""
 
-#: src/core/synchronization.py
-msgid "Password not entered, or it's incorrect. Unable to continue."
+msgid "Reset app settings"
 msgstr ""
 
-#: src/gui/window.py
 msgid ""
-"<big><b>Saving configuration …</b></big>\nThe configuration of your desktop environment will be saved in:\n <i>{}/{}.sd.tar.gz</i>\n"
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
 msgstr ""
 
-#: src/gui/window.py
-msgid "Configuration has been saved!"
-msgstr ""
-
-#: src/gui/window.py
-msgid ""
-"<big><b>{}</b></big>\nYou can now view the archive with the configuration of your desktop environment, or return to the previous page.\n"
-msgstr ""
-
-#: src/gui/window.py
-msgid "Open the folder"
-msgstr ""
-
-#: src/gui/window.py
-msgid "Import"
-msgstr ""
-
-#: src/gui/window.py
-msgid "Import saved configuration"
-msgstr ""
-
-#: src/gui/templates/shortcuts_window.ui:28
-#: src/gui/window.py
-msgid "Import from file"
-msgstr ""
-
-#: src/gui/window.py
-msgid "Import from folder"
-msgstr ""
-
-#: src/gui/window.py
-msgid "Cancel"
-msgstr ""
-
-#: src/gui/window.py
-#: data/io.github.vikdevelop.SaveDesktop.Mime.xml.in:4
-msgid "Save Desktop Archive"
-msgstr ""
-
-#: src/main.py
-msgid "This archive format is not supported."
-msgstr ""
-
-#: src/gui/window.py
-msgid ""
-"<big><b>Importing configuration …</b></big>\nImporting configuration from:\n<i>{}</i>\n"
-msgstr ""
-
-#: src/gui/window.py
-msgid "The configuration has been applied!"
-msgstr ""
-
-#: src/gui/window.py
-msgid ""
-"<big><b>{}</b></big>\nYou can log out of the system for the changes to take effect, or go back to the previous page and log out later.\n\n<i>If your archive contains Flatpak apps, they will start installing after the next login.</i>"
-msgstr ""
-
-#: src/gui/window.py
-msgid "Back to previous page"
-msgstr ""
-
-#: src/gui/window.py
-msgid "Log Out"
-msgstr ""
-
-#: src/gui/window.py
-msgid "An error occurred"
-msgstr ""
-
-#: src/gui/window.py
-msgid "Apply"
-msgstr ""
-
-#: src/gui/window.py
-msgid "Sync"
-msgstr ""
-
-#: src/gui/window.py
-msgid ""
-"Sync your desktop environment configuration with other computers in the network."
-msgstr ""
-
-#: src/gui/synchronization_dialogs.py
+#. Dialog itself
 msgid "Initial synchronization setup"
 msgstr ""
 
-#: src/gui/synchronization_dialogs.py
 msgid "1. Open the system settings"
 msgstr ""
 
-#: src/gui/synchronization_dialogs.py
 msgid "2. Go to the Online Accounts section"
 msgstr ""
 
-#: src/gui/synchronization_dialogs.py
 msgid ""
-"In this section select the cloud service you want, such as Google, Microsoft 365 or Nextcloud."
+"In this section select the cloud service you want, such as Google, Microsoft "
+"365 or Nextcloud."
 msgstr ""
 
-#: src/gui/synchronization_dialogs.py
 msgid "3. Click on the Next button and select the created cloud drive folder"
 msgstr ""
 
-#: src/gui/synchronization_dialogs.py
 msgid ""
-"The created cloud drive folder can be found in the side panel of the file chooser dialog, in this form: username@service.com."
+"The created cloud drive folder can be found in the side panel of the file "
+"chooser dialog, in this form: username@service.com."
 msgstr ""
 
-#: src/gui/synchronization_dialogs.py
-msgid ""
-"For synchronization to works properly, you need to have the folder, that is synced with your cloud service using Rclone.\n<b>Start by selecting the cloud drive service you use.</b>"
-msgstr ""
-
-#: src/gui/synchronization_dialogs.py
-msgid ""
-"Now, copy the command to set up Rclone using the side button and open the terminal app using the Ctrl+Alt+T keyboard shortcut or finding it in the apps' menu."
-msgstr ""
-
-#: src/gui/synchronization_dialogs.py
-msgid "Copy"
-msgstr ""
-
-#: src/gui/synchronization_dialogs.py
-msgid ""
-"Once you have finished setting up Rclone using the command provided, click the \"Apply\" button"
-msgstr ""
-
-#: src/gui/synchronization_dialogs.py
-msgid "Use Syncthing folder instead"
-msgstr ""
-
-#: src/gui/synchronization_dialogs.py
-msgid "Almost done!"
-msgstr ""
-
-#: src/gui/synchronization_dialogs.py
-msgid ""
-"You've now created the cloud drive folder! Click on the Next button to complete the setup."
-msgstr ""
-
-#: src/gui/synchronization_dialogs.py
-msgid "Select"
-msgstr ""
-
-#: src/gui/synchronization_dialogs.py
 msgid "Next"
 msgstr ""
 
-#: src/gui/templates/shortcuts_window.ui:68
-#: src/gui/synchronization_dialogs.py
-#: src/gui/window.py
+msgid ""
+"For synchronization to works properly, you need to have the folder, that is "
+"synced with your cloud service using Rclone.\n"
+"<b>Start by selecting the cloud drive service you use.</b>"
+msgstr ""
+
+#. create a list with available services, which can be connected via Rclone
+msgid "Select"
+msgstr ""
+
+#. add the Apply and Syncthing buttons to the dialog
+msgid "Use Syncthing folder instead"
+msgstr ""
+
+msgid ""
+"Now, copy the command to set up Rclone using the side button and open the "
+"terminal app using the Ctrl+Alt+T keyboard shortcut or finding it in the "
+"apps' menu."
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid ""
+"Once you have finished setting up Rclone using the command provided, click "
+"the \"Apply\" button"
+msgstr ""
+
+msgid "Almost done!"
+msgstr ""
+
+msgid ""
+"You've now created the cloud drive folder! Click on the Next button to "
+"complete the setup."
+msgstr ""
+
+#. Dialog itself
+#. "Set up the sync file" button
 msgid "Set up the sync file"
 msgstr ""
 
-#: src/gui/synchronization_dialogs.py
-msgid "Periodic saving file"
-msgstr ""
-
-#: src/gui/synchronization_dialogs.py
-msgid "Periodic saving file does not exist."
-msgstr ""
-
-#: src/gui/synchronization_dialogs.py
-msgid "Create"
-msgstr ""
-
-#: src/gui/window.py
 msgid "Please wait …"
 msgstr ""
 
-#: src/gui/synchronization_dialogs.py
+#. Button for opening More options dialog
 msgid "Change"
 msgstr ""
 
-#: src/gui/templates/shortcuts_window.ui:76
-#: src/gui/synchronization_dialogs.py
-#: src/gui/window.py
-msgid "Connect to the cloud storage"
-msgstr ""
-
-#: src/gui/synchronization_dialogs.py
-msgid ""
-"On another computer, open the Save Desktop app, and on this page, click on the \"Set up the sync file\" button and make the necessary settings. On this computer, select the folder that you have synced with your cloud storage and also have saved the same periodic saving file."
-msgstr ""
-
-#: src/gui/synchronization_dialogs.py
-msgid "Select the cloud drive folder"
-msgstr ""
-
-#: src/gui/synchronization_dialogs.py
 msgid "You didn't select the cloud drive folder!"
 msgstr ""
 
-#: src/gui/synchronization_dialogs.py
+msgid "Periodic saving file does not exist."
+msgstr ""
+
+msgid "Periodic saving file"
+msgstr ""
+
+msgid ""
+"<big><b>Saving configuration …</b></big>\n"
+"The configuration of your desktop environment will be saved in:\n"
+" <i>{}/{}.sd.tar.gz</i>\n"
+msgstr ""
+
+msgid "Configuration has been saved!"
+msgstr ""
+
+#. "Connect with other computer" button
+msgid "Connect to the cloud storage"
+msgstr ""
+
+msgid ""
+"On another computer, open the Save Desktop app, and on this page, click on "
+"the \"Set up the sync file\" button and make the necessary settings. On this "
+"computer, select the folder that you have synced with your cloud storage and "
+"also have saved the same periodic saving file."
+msgstr ""
+
+msgid "Select the cloud drive folder"
+msgstr ""
+
 msgid "Periodic synchronization"
 msgstr ""
 
-#: src/gui/synchronization_dialogs.py
 msgid "Bidirectional synchronization"
 msgstr ""
 
-#: src/gui/synchronization_dialogs.py
-msgid "Enables full two-way synchronization, allowing this computer to use the same backup schedule, archive name, and selected configuration items as the other computer with synchronization set up."
+msgid ""
+"Enables full two-way synchronization, allowing this computer to use the same "
+"backup schedule, archive name, and selected configuration items as the other "
+"computer with synchronization set up."
 msgstr ""
 
-#: src/gui/templates/shortcuts_window.ui:36
-#: src/gui/window.py
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: src/gui/templates/shortcuts_window.ui:12
 msgid "Open the application wiki"
 msgstr ""
 
-#: src/gui/templates/shortcuts_window.ui:44
+msgid "Save the current configuration"
+msgstr ""
+
+#. Import configuration button
+msgid "Import from file"
+msgstr ""
+
 msgid "Quit"
 msgstr ""
 
-#: src/gui/window.py
 msgid "About app"
 msgstr ""
 
-#: src/gui/window.py
 msgid ""
-"<big><b>You have an unsupported environment installed.</b></big> \nPlease use one of these environments: {}."
+"<big><b>You have an unsupported environment installed.</b></big>\n"
+"Please use one of these environments: {}."
 msgstr ""
 
-#: data/io.github.vikdevelop.SaveDesktop.metainfo.xml.in:39
-#: data/io.github.vikdevelop.SaveDesktop.desktop.in:4
-#: src/main.py
-msgid "Save your desktop configuration"
+msgid "Set the file name"
 msgstr ""
 
-#: data/io.github.vikdevelop.SaveDesktop.metainfo.xml.in:42
+#. Import configuration from folder button
+msgid "Import from folder"
+msgstr ""
+
+msgid "Import saved configuration"
+msgstr ""
+
 msgid ""
-"Save Desktop helps you back up, restore, and synchronize your entire desktop environment with ease. "
-"It saves and imports your themes, icons, fonts, wallpapers, extensions, desktop folder, Flatpak apps and their data, "
-"as well as other desktop settings — all in one archive. "
-"Choose what to include and keep your setup consistent across devices with automatic periodic saves "
-"and synchronization."
+"Sync your desktop environment configuration with other computers in the "
+"network."
 msgstr ""
 
-#: src/main.py
+msgid "Create new password"
+msgstr ""
+
+msgid ""
+"Please create new password for your archive. Criteria include a length of at "
+"least 12 characters, one uppercase letter, one lowercase letter, and one "
+"special character."
+msgstr ""
+
+msgid "Unlock the archive with a password"
+msgstr ""
+
+msgid ""
+"Enter the password below to unlock the archive with your configuration. If "
+"you have forgotten it, you will not be able to unzip the archive and start "
+"importing your configuration."
+msgstr ""
+
+msgid ""
+"<big><b>{}</b></big>\n"
+"You can now view the archive with the configuration of your desktop "
+"environment, or return to the previous page.\n"
+msgstr ""
+
+msgid ""
+"<big><b>{}</b></big>\n"
+"You can log out of the system for the changes to take effect, or go back to "
+"the previous page and log out later.\n"
+"\n"
+"<i>If your archive contains Flatpak apps, they will start installing after "
+"the next login.</i>"
+msgstr ""
+
+#. create button for backing to the previous page
+msgid "Back to previous page"
+msgstr ""
+
+msgid "Open the folder"
+msgstr ""
+
+msgid "Log Out"
+msgstr ""
+
 msgid "Translator credits"
-msgstr " "
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
