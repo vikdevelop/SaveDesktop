@@ -591,19 +591,22 @@ class MainWindow(Adw.ApplicationWindow):
         return paths
 
     def _extract_flatpak_data_archive(self):
-        subprocess.run(["7z", "x", self.archive_name, "Flatpak_Apps/installed_flatpaks.sh", f"-o{CACHE}/workspace"])
-        subprocess.run(["7z", "x", self.archive_name, "Flatpak_Apps/installed_user_flatpaks.sh", f"-o{CACHE}/workspace"])
+        try:
+            subprocess.run(["7z", "x", self.archive_name, "Flatpak_Apps/installed_flatpaks.sh", f"-o{CACHE}/workspace"])
+            subprocess.run(["7z", "x", self.archive_name, "Flatpak_Apps/installed_user_flatpaks.sh", f"-o{CACHE}/workspace"])
 
-        # Load and extract user Flatpaks
-        with open(f"{CACHE}/workspace/Flatpak_Apps/installed_user_flatpaks.sh") as fl_user:
-            user_app_ids = re.findall(r'--user\s+([^\s]+)', fl_user.read())
+            # Load and extract user Flatpaks
+            with open(f"{CACHE}/workspace/Flatpak_Apps/installed_user_flatpaks.sh") as fl_user:
+                user_app_ids = re.findall(r'--user\s+([^\s]+)', fl_user.read())
 
-        # Load and extract system Flatpaks
-        with open(f"{CACHE}/workspace/Flatpak_Apps/installed_flatpaks.sh") as fl_system:
-            system_app_ids = re.findall(r'--system\s+([^\s]+)', fl_system.read())
+            # Load and extract system Flatpaks
+            with open(f"{CACHE}/workspace/Flatpak_Apps/installed_flatpaks.sh") as fl_system:
+                system_app_ids = re.findall(r'--system\s+([^\s]+)', fl_system.read())
 
-        # Merge lists into a set (removes duplicates) and convert back to a list
-        self.flatpak_apps = list(set(user_app_ids + system_app_ids))
+            # Merge lists into a set (removes duplicates) and convert back to a list
+            self.flatpak_apps = list(set(user_app_ids + system_app_ids))
+        except FileNotFoundError:
+            self.flatpak_apps = None
 
     def _show_items_dialog(self):
         self.toast_overlay.dismiss_all()
