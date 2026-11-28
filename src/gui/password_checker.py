@@ -46,15 +46,10 @@ class PasswordWindow(Gtk.ApplicationWindow):
         self.passEntry.connect("changed", self._empty_check)
         self.winBox.append(self.passEntry)
         
-        # Switch and row for showing the "Remember a password" option
-        self.remSwitch = Gtk.Switch.new()
-        self.remSwitch.set_valign(Gtk.Align.CENTER)
-        self.remSwitch.set_active(True)
-        
-        self.remRow = Adw.ActionRow.new()
+        # Remember password - Adw.SwitchRow()
+        self.remRow = Adw.SwitchRow.new()
         self.remRow.set_title(_("Remember Password"))
-        self.remRow.add_suffix(self.remSwitch)
-        self.remRow.set_activatable_widget(self.remSwitch)
+        self.remRow.set_active(True)
         self.winBox.append(self.remRow)
         
         self.applyButton = Gtk.Button.new_with_label(_("Apply"))
@@ -74,7 +69,7 @@ class PasswordWindow(Gtk.ApplicationWindow):
 
     # Save the entered password to the file
     def save_password(self, w):
-        if self.remSwitch.get_active():
+        if self.remRow.get_active():
             PasswordStore(self.passEntry.get_text())
         else:
             with open(f"{CACHE}/temp_file", "w") as ep:

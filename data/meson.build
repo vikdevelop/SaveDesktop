@@ -34,3 +34,13 @@ test('Validate schema file',
      args: ['--strict', '--dry-run', meson.current_source_dir()])
 
 subdir('icons')
+
+# MIMETYPE
+mime_file = i18n.merge_file(
+        input: 'io.github.vikdevelop.SaveDesktop.Mime.xml.in',
+       output: 'io.github.vikdevelop.SaveDesktop.Mime.xml',
+         type: 'xml',
+       po_dir: '../po',
+      install: true,
+  install_dir: get_option('datadir') / 'mime' / 'packages'
+)

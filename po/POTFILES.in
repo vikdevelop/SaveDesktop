@@ -2,11 +2,13 @@
 # Please keep this file sorted alphabetically.
 data/io.github.vikdevelop.SaveDesktop.desktop.in
 data/io.github.vikdevelop.SaveDesktop.metainfo.xml.in
+data/io.github.vikdevelop.SaveDesktop.Mime.xml.in
 data/io.github.vikdevelop.SaveDesktop.gschema.xml
 src/core/synchronization.py
 src/gui/more_options_dialog.py
 src/gui/items_dialog.py
 src/gui/password_checker.py
+src/gui/reset_dialog.py
 src/gui/synchronization_dialogs.py
 src/gui/templates/shortcuts_window.ui
 src/gui/window.py

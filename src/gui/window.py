@@ -39,6 +39,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.general_menu = Gio.Menu()
         self.general_menu.append(_("Keyboard shortcuts"), 'app.shortcuts')
         self.general_menu.append(_("Select configuration items"), 'app.items-dialog')
+        self.general_menu.append(_("Reset app settings"), 'app.reset-cfg-to-default')
         self.general_menu.append(_("About app"), 'app.about')
         self.main_menu.append_section(None, self.general_menu)
 
@@ -359,17 +360,6 @@ class MainWindow(Adw.ApplicationWindow):
             self.toast.set_timeout(5)
             self.toast_overlay.add_toast(self.toast)
 
-        # Check, if the archive is encrypted or not
-        def get_status_of_encryption():
-            try:
-                status = any(z.flag_bits & 0x1 for z in zipfile.ZipFile(self.path_to_import).infolist() if not z.filename.endswith("/"))
-            except:
-                status = False
-            if status == True:
-                GLib.idle_add(self.check_password_dialog)
-            else:
-                GLib.idle_add(self.import_config)
-
         # Get path from the dialog
         def open_selected(source, res, data):
             try:
@@ -378,16 +368,16 @@ class MainWindow(Adw.ApplicationWindow):
                 return
             self.path_to_import = file.get_path()
             show_please_wait_toast()
-            check_thread = Thread(target=get_status_of_encryption)
-            check_thread.start()
+            self.import_config()
 
         self.file_chooser = Gtk.FileDialog.new()
         self.file_chooser.set_modal(True)
         self.file_chooser.set_title(_("Import from file"))
         self.file_filter = Gtk.FileFilter.new()
-        self.file_filter.set_name(_("Save Desktop files"))
+        self.file_filter.set_name(_("Save Desktop Archive"))
         self.file_filter.add_pattern('*.sd.tar.gz')
         self.file_filter.add_pattern('*.sd.zip')
+        self.file_filter.add_pattern('*.sdar')
         self.file_filter_list = Gio.ListStore.new(Gtk.FileFilter);
         self.file_filter_list.append(self.file_filter)
         self.file_chooser.set_filters(self.file_filter_list)
@@ -499,7 +489,7 @@ class MainWindow(Adw.ApplicationWindow):
             with open(f"{CACHE}/temp_file", "w") as tmp:
                 tmp.write(self.checkEntry.get_text())
 
-            self.import_config()
+            self._show_items_dialog()
 
     # Save configuration
     def save_config(self):
@@ -508,7 +498,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.archive_name = f"{self.folder}/{self.filename_text}"
 
         if not settings["save-without-archive"]:
-            self.archive_name += ".sd.zip"
+            self.archive_name += ".sdar"
 
         self.status_title = _("<big><b>Saving configuration …</b></big>\nThe configuration of your desktop environment will be saved in:\n <i>{}/{}.sd.tar.gz</i>\n").split('</b>')[0].split('<b>')[-1]
         self.status_desc = self._set_status_desc_save()
@@ -521,12 +511,16 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _set_status_desc_save(self):
         status_old = _("<big><b>Saving configuration …</b></big>\nThe configuration of your desktop environment will be saved in:\n <i>{}/{}.sd.tar.gz</i>\n")
-        status = status_old.replace("sd.tar.gz", "sd.zip") if not settings["save-without-archive"] else status_old.replace("sd.tar.gz", "")
+        status = status_old.replace("sd.tar.gz", "sdar") if not settings["save-without-archive"] else status_old.replace("sd.tar.gz", "")
         return status.format(self.folder, self.filename_text)
 
     # Import configuration
     def import_config(self):
-        self.toast_overlay.dismiss_all()
+        if os.path.exists(f"{CACHE}/mime-tmp"):
+            self.path_to_import = open(f"{CACHE}/mime-tmp").read()
+            os.remove(f"{CACHE}/mime-tmp")
+
+        print(f"Path to import: {self.path_to_import}")
 
         self.archive_name = self.path_to_import
         self.archive_mode = "--unpack"
@@ -535,7 +529,17 @@ class MainWindow(Adw.ApplicationWindow):
         self.done_title = _("The configuration has been applied!")
         self.done_desc = _("<big><b>{}</b></big>\nYou can log out of the system for the changes to take effect, or go back to the previous page and log out later.\n\n<i>If your archive contains Flatpak apps, they will start installing after the next login.</i>").format(_("The configuration has been applied!"))
 
-        self._show_items_dialog()
+        self._check_enc_status()
+
+    def _check_enc_status(self):
+        try:
+            status = any(z.flag_bits & 0x1 for z in zipfile.ZipFile(self.path_to_import).infolist() if not z.filename.endswith("/"))
+        except:
+            status = False
+        if status == True:
+            GLib.idle_add(self.check_password_dialog)
+        else:
+            self._show_items_dialog()
 
     # Get items which are available in the configuration archive or folder
     def _get_archive_items(self):
@@ -546,7 +550,7 @@ class MainWindow(Adw.ApplicationWindow):
         else:
             password = None
 
-        if self.archive_name.endswith(".sd.zip"):
+        if self.archive_name.endswith((".sd.zip", ".sdar")):
             if password:
                 result = subprocess.run(
                     ["7z", "l", "-slt", f"-p{password}", self.archive_name],
@@ -567,6 +571,11 @@ class MainWindow(Adw.ApplicationWindow):
                 if line.startswith("Path = "):
                     paths.append(line[7:])
 
+            # Get installed Flatpak apps from the archive
+            fl_thread = Thread(target=self._extract_flatpak_data_archive)
+            fl_thread.start()
+            fl_thread.join()
+
         elif self.archive_name.endswith(".sd.tar.gz"):
             with tarfile.open(self.archive_name, "r:*") as tar:
                 paths = [m.name for m in tar.getmembers()]
@@ -581,9 +590,29 @@ class MainWindow(Adw.ApplicationWindow):
 
         return paths
 
+    def _extract_flatpak_data_archive(self):
+        try:
+            subprocess.run(["7z", "x", self.archive_name, "Flatpak_Apps/installed_flatpaks.sh", f"-o{CACHE}/workspace"])
+            subprocess.run(["7z", "x", self.archive_name, "Flatpak_Apps/installed_user_flatpaks.sh", f"-o{CACHE}/workspace"])
+
+            # Load and extract user Flatpaks
+            with open(f"{CACHE}/workspace/Flatpak_Apps/installed_user_flatpaks.sh") as fl_user:
+                user_app_ids = re.findall(r'--user\s+([^\s]+)', fl_user.read())
+
+            # Load and extract system Flatpaks
+            with open(f"{CACHE}/workspace/Flatpak_Apps/installed_flatpaks.sh") as fl_system:
+                system_app_ids = re.findall(r'--system\s+([^\s]+)', fl_system.read())
+
+            # Merge lists into a set (removes duplicates) and convert back to a list
+            self.flatpak_apps = list(set(user_app_ids + system_app_ids))
+        except FileNotFoundError:
+            self.flatpak_apps = None
+
     def _show_items_dialog(self):
+        self.toast_overlay.dismiss_all()
+
         self.archive_items = self._get_archive_items()
-        self.items_dialog = itemsDialog(self, self.archive_items)
+        self.items_dialog = itemsDialog(self, items_list=self.archive_items, flatpaks_list=self.flatpak_apps)
         if not self.items_dialog.itemsBox.observe_children().get_n_items() == 0:
             self.items_dialog.choose(self, None, None, None)
             self.items_dialog.connect("response", self._on_items_dialog_response)
@@ -599,7 +628,7 @@ class MainWindow(Adw.ApplicationWindow):
             self._start_gui()
 
     def _start_gui(self):
-        self.please_wait()
+        timeout = GLib.timeout_add(1, self.please_wait)
         import_thread = Thread(target=self._call_archive_command)
         import_thread.start()
 
@@ -640,9 +669,8 @@ class MainWindow(Adw.ApplicationWindow):
         self.set_title(self.status_title)
 
         # Create spinner for this page
-        self.spinner = Gtk.Spinner.new()
-        self.spinner.set_size_request(100, 100)
-        self.spinner.start()
+        self.spinner = Adw.Spinner.new()
+        self.spinner.set_size_request(128, 128)
         self.status_box.append(self.spinner)
 
         # Adw.StatusPage()
@@ -668,8 +696,10 @@ class MainWindow(Adw.ApplicationWindow):
 
     # Kill a process for saving/importing configuration
     def _kill_process(self):
-        if hasattr(self, "archive_proc") and self.archive_proc.poll() is None:
+        if hasattr(self, "archive_proc"):
             self.archive_proc.kill()
+            self.rem_cache = Thread(target=self.remove_cache)
+            self.rem_cache.start()
             print("The process was stopped.")
 
     # config has been saved action
@@ -677,7 +707,6 @@ class MainWindow(Adw.ApplicationWindow):
         self._send_notification()
 
         # stop spinner animation
-        self.spinner.stop()
         self.status_box.remove(self.cancel_button)
         self.status_box.remove(self.spinner)
 

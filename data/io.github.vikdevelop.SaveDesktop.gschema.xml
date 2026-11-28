@@ -2,7 +2,7 @@
 <schemalist>
 	<schema id="io.github.vikdevelop.SaveDesktop" path="/io/github/vikdevelop/SaveDesktop/">
 		<key name="window-size" type="(ii)">
-			<default>(500, 500)</default>
+			<default>(560, 500)</default>
 			<summary>Window size</summary>
 		</key>
 		<key name="maximized" type="b">
@@ -29,6 +29,10 @@
 			<default>true</default>
 			<summary>Save GNOME, Cinnamon, or Plasma extensions</summary>
 		</key>
+	  <key name="save-system-settings" type="b">
+	    <default>true</default>
+	    <summary>Save system settings from GSettings</summary>
+	  </key>
 		<key name="save-desktop-folder" type="b">
 			<default>false</default>
 			<summary>Save the user desktop folder</summary>

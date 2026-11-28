@@ -2,100 +2,111 @@
     "app-id" : "io.github.vikdevelop.SaveDesktop",
     "desktop-file-name-suffix" : " (Development)",
     "runtime" : "org.gnome.Platform",
-    "runtime-version" : "50",
+    "runtime-version" : "51",
     "sdk" : "org.gnome.Sdk",
     "command" : "savedesktop",
     "finish-args" : [
-        "--share=ipc",
-        "--socket=wayland",
-        "--socket=fallback-x11",
-        "--device=dri",
-        "--filesystem=xdg-run/gvfs",
-        "--filesystem=xdg-run/gvfsd",
-        "--filesystem=~/.config",
-        "--filesystem=~/.local/share",
-        "--filesystem=xdg-download",
-        "--filesystem=xdg-desktop",
-        "--filesystem=~/.themes:create",
-        "--filesystem=~/.icons:create",
-        "--filesystem=~/.cinnamon:create",
-        "--filesystem=~/.xfce4:create",
-        "--filesystem=~/.fonts:create",
-        "--filesystem=/var/lib/flatpak:ro",
-        "--filesystem=~/.local/share/flatpak/app:ro",
-        "--filesystem=~/.var/app:ro",
-        "--talk-name=org.gnome.SessionManager",
-        "--talk-name=org.xfce.SessionManager",
-        "--talk-name=org.kde.LogoutPrompt",
-        "--talk-name=com.system76.CosmicSession",
-        "--talk-name=org.freedesktop.FileManager1",
-        "--env=DCONF_USER_CONFIG_DIR=.config/dconf",
-        "--filesystem=xdg-run/dconf",
-        "--talk-name=ca.desrt.dconf"
+	"--share=ipc",
+	"--socket=wayland",
+	"--socket=fallback-x11",
+	"--device=dri",
+	"--filesystem=xdg-run/gvfs",
+	"--filesystem=xdg-run/gvfsd",
+	"--filesystem=~/.config",
+	"--filesystem=~/.local/share",
+	"--filesystem=xdg-download",
+	"--filesystem=xdg-desktop",
+	"--filesystem=~/.themes:create",
+	"--filesystem=~/.icons:create",
+	"--filesystem=~/.cinnamon:create",
+	"--filesystem=~/.xfce4:create",
+	"--filesystem=~/.fonts:create",
+	"--filesystem=/var/lib/flatpak:ro",
+	"--filesystem=~/.local/share/flatpak/app:ro",
+	"--filesystem=~/.var/app:ro",
+	"--talk-name=org.gnome.SessionManager",
+	"--talk-name=org.xfce.SessionManager",
+	"--talk-name=org.kde.LogoutPrompt",
+	"--talk-name=com.system76.CosmicSession",
+	"--talk-name=org.freedesktop.FileManager1",
+	"--env=DCONF_USER_CONFIG_DIR=.config/dconf",
+	"--filesystem=xdg-run/dconf",
+	"--talk-name=ca.desrt.dconf"
     ],
     "modules" : [
-        {
-            "name" : "7zip",
-            "buildsystem" : "simple",
-            "subdir" : "CPP/7zip/Bundles/Alone2",
-            "build-commands" : [
-                "make -j $FLATPAK_BUILDER_N_JOBS -f makefile.gcc",
-                "install -D ./_o/7zz /app/bin/7z"
-            ],
-            "sources" : [
-                {
-                    "type" : "git",
-                    "url" : "https://github.com/ip7z/7zip.git",
-                    "tag" : "26.02",
-                    "commit" : "f9d78aff31a5f2521ae7ddbdc97c4a8855808959"
-                }
-            ],
-            "x-checker-data" : {
-                "type" : "git",
-                "tag-pattern" : "^([\\d.]+)$"
-            }
-        },
-        {
-            "name" : "dconf",
-            "buildsystem" : "simple",
-            "build-commands" : [
-                "cp -R dconf/* /app"
-            ],
-            "sources" : [
-                {
-                    "type" : "archive",
-                    "url" : "https://github.com/vikdevelop/SaveDesktop/releases/download/3.7.1/dconf-build-override-049-amd64.tar.xz",
-                    "sha256" : "a1e644bbf755cccf531260a78bcc631d18c29518f86004256cd4b32d9e8a85f3",
-                    "only-arches" : [
-                        "x86_64"
-                    ]
-                },
-                {
-                    "type" : "archive",
-                    "url" : "https://github.com/vikdevelop/SaveDesktop/releases/download/3.7.1/dconf-build-override-049-aarch64.tar.xz",
-                    "sha256" : "a60390607bda144a17b56e0557ec9bb3d1b7a5c6465270652769cfe7642dd528",
-                    "only-arches" : [
-                        "aarch64"
-                    ]
-                }
-            ]
-        },
-        {
-            "name" : "savedesktop",
-            "builddir" : true,
-            "buildsystem" : "meson",
-            "sources" : [
-                {
-                    "type" : "dir",
-                    "path" : "."
-                }
-            ],
-            "config-opts" : [
-                "--libdir=lib"
-            ]
-        }
+	{
+	    "name" : "7zip",
+	    "buildsystem" : "simple",
+	    "subdir" : "CPP/7zip/Bundles/Alone2",
+	    "build-commands" : [
+		"sed -i 's/-Werror//g' ../../7zip_gcc.mak",
+		"make -j $FLATPAK_BUILDER_N_JOBS -f makefile.gcc",
+		"install -D ./_o/7zz /app/bin/7z"
+	    ],
+	    "sources" : [
+		{
+		    "type" : "git",
+		    "url" : "https://github.com/ip7z/7zip.git",
+		    "tag" : "26.06",
+		    "commit" : "d3296e39e1f1f92c7b41c0c3848e65640428d42d"
+		}
+	    ],
+	    "x-checker-data" : {
+		"type" : "git",
+		"tag-pattern" : "^([\\d.]+)$"
+	    }
+	},
+	{
+	    "name": "dconf",
+	    "buildsystem": "meson",
+	    "config-opts": [
+		"-Dsystemduserunitdir=/app/lib/systemd/user/",
+		"-Dbash_completion=false",
+		"-Dman=false"
+	    ],
+	    "cleanup": [
+		"/include",
+		"/lib/pkgconfig",
+		"/libexec",
+		"/share/dbus-1"
+	    ],
+	    "post-install": [
+		"rm -f /app/lib/libdconf.so /app/lib/libdconf.so.1",
+		"cp /app/lib/libdconf.so.1.0.0 /app/lib/libdconf.so.1",
+		"cp /app/lib/libdconf.so.1.0.0 /app/lib/libdconf.so"
+	    ],
+	    "sources": [
+		{
+		    "type": "archive",
+		    "url": "https://download.gnome.org/sources/dconf/51/dconf-51.0.tar.xz",
+		    "sha256": "e65c1b7867f836faad9f9ee04acf5c5a6cae2bbc784833fe093207e0cb590248",
+		    "x-checker-data": {
+			"type": "gnome",
+			"name": "dconf"
+		    }
+		},
+		{
+		    "type": "patch",
+		    "path": "data/dconf-override.patch"
+		}
+	    ]
+	},
+	{
+	    "name" : "savedesktop",
+	    "builddir" : true,
+	    "buildsystem" : "meson",
+	    "sources" : [
+		{
+		    "type" : "dir",
+		    "path" : "."
+		}
+	    ],
+	    "config-opts" : [
+		"--libdir=lib"
+	    ]
+	}
     ],
     "build-options" : {
-        "env" : {        }
+	"env" : {        }
     }
 }

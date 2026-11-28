@@ -1,21 +1,27 @@
-import os, sys, gi, subprocess
+import os, sys, gi, subprocess, shutil
 gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
 from gi.repository import Gtk, Adw, Gio, GLib
 from savedesktop.gui.window import MainWindow
 from savedesktop.gui.items_dialog import itemsDialog
+from savedesktop.gui.reset_dialog import ResetDialog
 from savedesktop.globals import *
 
-@Gtk.Template(resource_path="/io/github/vikdevelop/SaveDesktop/gui/templates/shortcuts_window.ui")
-class ShortcutsWindow(Gtk.ShortcutsWindow):
-    __gtype_name__ = 'SaveDesktopShortcutsWindow'
+class ShortcutsWindow:
+    def __init__(self, parent_window):
+        self.builder = Gtk.Builder()
+        self.builder.add_from_resource("/io/github/vikdevelop/SaveDesktop/gui/templates/shortcuts_window.ui")
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+        # Get the dialog instance from Builder
+        self.dialog = self.builder.get_object("SaveDesktopShortcutsDialog")
+        self.parent_window = parent_window
+
+    def present(self):
+        self.dialog.present(self.parent_window)
 
 class SaveDesktopApp(Adw.Application):
     def __init__(self, **kwargs):
-        super().__init__(**kwargs, flags=Gio.ApplicationFlags.FLAGS_NONE,
+        super().__init__(**kwargs, flags=Gio.ApplicationFlags.HANDLES_OPEN,
                          application_id="io.github.vikdevelop.SaveDesktop")
         self.create_action('save-config', self.call_saving_config, ["<primary>s"])
         self.create_action('import-config', self.call_importing_config, ["<primary>o"])
@@ -28,6 +34,7 @@ class SaveDesktopApp(Adw.Application):
         self.create_action('shortcuts', self.shortcuts, ["<primary>question"])
         self.create_action('logout', self.logout)
         self.create_action('open_dir', self.open_dir)
+        self.create_action('reset-cfg-to-default', self.reset_app_config)
         self.create_action('about', self.on_about_action)
         self.connect('activate', self.on_activate)
 
@@ -68,7 +75,7 @@ class SaveDesktopApp(Adw.Application):
 
     # Show Keyboard Shortcuts window
     def shortcuts(self, action, param):
-        ShortcutsWindow(transient_for=self.get_active_window()).present()
+        ShortcutsWindow(parent_window=self.get_active_window()).present()
 
     # log out of the system after clicking on the "Log Out" button
     def logout(self, action, param):
@@ -88,9 +95,14 @@ class SaveDesktopApp(Adw.Application):
         if settings["save-without-archive"]:
             path = f"{self.win.folder}/{self.win.filename_text}"
         else:
-            path = f"{self.win.folder}/{self.win.filename_text}.sd.zip"
+            path = f"{self.win.folder}/{self.win.filename_text}.sdar"
 
         Gtk.FileLauncher.new(Gio.File.new_for_path(path)).open_containing_folder()
+
+    def reset_app_config(self, action, param):
+        self.reset_dialog = ResetDialog(self.win)
+        self.reset_dialog.choose(self.win, None, None, None)
+        self.reset_dialog.present(self.win)
 
     # "About app" dialog
     def on_about_action(self, action, param):
@@ -113,6 +125,7 @@ class SaveDesktopApp(Adw.Application):
         if _("Translator credits") != "Translator credits":
             dialog.set_translator_credits(_("Translator credits"))
 
+        dialog.add_link(_("Open the application wiki"), "https://vikdevelop.github.io/SaveDesktop/wiki")
         dialog.present(app.get_active_window())
 
     # create Gio actions for opening the folder, logging out of the system, etc.
@@ -123,10 +136,40 @@ class SaveDesktopApp(Adw.Application):
         if shortcuts:
             self.set_accels_for_action(f'app.{name}', shortcuts)
 
+    def get_or_create_window(self):
+        if not hasattr(self, 'win') or self.win is None:
+            self.win = MainWindow(application=self)
+        return self.win
+
     # Show the main window of the application
     def on_activate(self, app):
-        self.win = MainWindow(application=app)
-        self.win.present()
+        window = self.get_or_create_window()
+        window.present()
+
+    # Open the Archive from file manager and start importing
+    def do_open(self, files, n_files, hint):
+        window = self.get_or_create_window()
+        self.path = ""
+
+        # 1. Get path to the file
+        for gio_file in files:
+            self.path = gio_file.get_path()
+
+        if self.path.endswith((".sdar", ".sd.zip", ".sd.tar.gz")):
+            # 2. Write the path to cache
+            with open(f"{CACHE}/mime-tmp", "w") as m:
+                m.write(f"{self.path}")
+
+            # 3. Display the app window
+            window.present()
+
+            # 4. Start importing
+            window.import_config()
+        else:
+            self.notification_alert = Gio.Notification.new("Save Desktop")
+            self.notification_alert.set_body(_("This archive format is not supported."))
+            self.send_notification(None, self.notification_alert)
+            self.quit()
 
 app = SaveDesktopApp()
-app.run(sys.argv)
+sys.exit(app.run(sys.argv))
