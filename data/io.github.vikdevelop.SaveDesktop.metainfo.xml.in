@@ -34,7 +34,7 @@
     <url type="homepage">https://vikdevelop.github.io/SaveDesktop</url>
     <url type="vcs-browser">https://github.com/vikdevelop/SaveDesktop</url>
     <url type="bugtracker">https://github.com/vikdevelop/SaveDesktop/issues</url>
-    <url type="translate">https://hosted.weblate.org/projects/vikdevelop/savedesktop/</url>
+    <url type="translate">https://github.com/vikdevelop/SaveDesktop#-contributing</url>
     <url type="contribute">https://github.com/vikdevelop/SaveDesktop/blob/main/CONTRIBUTING.md</url>
 
     <summary translatable="yes">Save your desktop configuration</summary>
