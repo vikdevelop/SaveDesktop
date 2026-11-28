@@ -25,6 +25,15 @@ msgstr "Spara nuvarande konfiguration"
 msgid "Set the file name"
 msgstr "Ange filnamn"
 
+msgid "Reset app settings"
+msgstr ""
+
+msgid ""
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
+msgstr ""
+
 msgid "Select configuration items"
 msgstr "Välj konfigurationsobjekt"
 
@@ -51,20 +60,27 @@ msgstr "Bakgrunder"
 msgid "Extensions"
 msgstr "Tillägg"
 
+msgid "System settings"
+msgstr ""
+
 msgid "Desktop"
 msgstr "Skrivbord"
 
 msgid "File manager bookmarks"
 msgstr "Filhanterare bokmärken"
 
-msgid "Custom folders"
-msgstr "Anpassade mappar"
+msgid "Custom folders and files"
+msgstr ""
 
-msgid "Select custom folders to include in the configuration archive."
-msgstr "Välj anpassade mappar att inkludera i konfigurationsarkivet."
+msgid ""
+"Select custom folders and files to include in the configuration archive."
+msgstr ""
 
 msgid "Add folder"
 msgstr "Lägg till mapp"
+
+msgid "Add file"
+msgstr ""
 
 msgid "Remove"
 msgstr "Ta bort"
@@ -304,8 +320,11 @@ msgstr "Importera från mapp"
 msgid "Cancel"
 msgstr "Avbryt"
 
-msgid "Save Desktop files"
-msgstr "Save Desktop filer"
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
 
 # Translation key: importing_config_status
 msgid ""
@@ -531,6 +550,15 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "Luna Jernberg https://github.com/bittin/"
+
+#~ msgid "Custom folders"
+#~ msgstr "Anpassade mappar"
+
+#~ msgid "Select custom folders to include in the configuration archive."
+#~ msgstr "Välj anpassade mappar att inkludera i konfigurationsarkivet."
+
+#~ msgid "Save Desktop files"
+#~ msgstr "Save Desktop filer"
 
 #~ msgid "Flatpak apps data selection"
 #~ msgstr "Dataval för Flatpak program"

@@ -25,6 +25,15 @@ msgstr "Uložit aktuální konfiguraci"
 msgid "Set the file name"
 msgstr "Nastavit název souboru"
 
+msgid "Reset app settings"
+msgstr ""
+
+msgid ""
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
+msgstr ""
+
 msgid "Select configuration items"
 msgstr "Vybrat položky konfigurace"
 
@@ -51,20 +60,27 @@ msgstr "Pozadí"
 msgid "Extensions"
 msgstr "Rozšíření"
 
+msgid "System settings"
+msgstr ""
+
 msgid "Desktop"
 msgstr "Plocha"
 
 msgid "File manager bookmarks"
 msgstr "Záložky správce souborů"
 
-msgid "Custom folders"
-msgstr "Vlastní složky"
+msgid "Custom folders and files"
+msgstr ""
 
-msgid "Select custom folders to include in the configuration archive."
-msgstr "Vybrat vlastní složky k zahrnutí do konfiguračního archivu."
+msgid ""
+"Select custom folders and files to include in the configuration archive."
+msgstr ""
 
 msgid "Add folder"
 msgstr "Přidat složku"
+
+msgid "Add file"
+msgstr ""
 
 msgid "Remove"
 msgstr "Odstranit"
@@ -299,8 +315,11 @@ msgstr "Importovat ze složky"
 msgid "Cancel"
 msgstr "Zrušit"
 
-msgid "Save Desktop files"
-msgstr "Soubory Save Desktop"
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
 
 # Translation key: importing_config_status
 msgid ""
@@ -527,6 +546,15 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "vikdevelop https://github.com/vikdevelop"
+
+#~ msgid "Custom folders"
+#~ msgstr "Vlastní složky"
+
+#~ msgid "Select custom folders to include in the configuration archive."
+#~ msgstr "Vybrat vlastní složky k zahrnutí do konfiguračního archivu."
+
+#~ msgid "Save Desktop files"
+#~ msgstr "Soubory Save Desktop"
 
 #~ msgid "Flatpak apps data selection"
 #~ msgstr "Výběr dat aplikací Flatpak"

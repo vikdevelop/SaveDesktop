@@ -26,6 +26,15 @@ msgstr "Spremi trenutačnu konfiguraciju"
 msgid "Set the file name"
 msgstr "Postavi ime datoteke"
 
+msgid "Reset app settings"
+msgstr ""
+
+msgid ""
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
+msgstr ""
+
 msgid "Select configuration items"
 msgstr "Odaberi stavke konfiguracije"
 
@@ -51,20 +60,27 @@ msgstr "Pozadine"
 msgid "Extensions"
 msgstr "Proširenja"
 
+msgid "System settings"
+msgstr ""
+
 msgid "Desktop"
 msgstr "Radna površina"
 
 msgid "File manager bookmarks"
 msgstr "Zablilješke upravljača datoteka"
 
-msgid "Custom folders"
-msgstr "Prilagođene mape"
+msgid "Custom folders and files"
+msgstr ""
 
-msgid "Select custom folders to include in the configuration archive."
-msgstr "Odaberi prilagođene mape koje želiš uključiti u arhivu konfiguracije."
+msgid ""
+"Select custom folders and files to include in the configuration archive."
+msgstr ""
 
 msgid "Add folder"
 msgstr "Dodaj mapu"
+
+msgid "Add file"
+msgstr ""
 
 msgid "Remove"
 msgstr "Ukloni"
@@ -289,8 +305,11 @@ msgstr "Uvezi iz mape"
 msgid "Cancel"
 msgstr "Odustani"
 
-msgid "Save Desktop files"
-msgstr "Save Desktop datoteke"
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
 
 msgid ""
 "<big><b>Importing configuration …</b></big>\n"
@@ -506,6 +525,16 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "Zasluge prevoditelja"
+
+#~ msgid "Custom folders"
+#~ msgstr "Prilagođene mape"
+
+#~ msgid "Select custom folders to include in the configuration archive."
+#~ msgstr ""
+#~ "Odaberi prilagođene mape koje želiš uključiti u arhivu konfiguracije."
+
+#~ msgid "Save Desktop files"
+#~ msgstr "Save Desktop datoteke"
 
 #~ msgid "Flatpak apps data selection"
 #~ msgstr "Odabir podataka Flatpak aplikacija"

@@ -25,6 +25,15 @@ msgstr "Sauvegarder la configuration actuelle"
 msgid "Set the file name"
 msgstr "Définir le nom du fichier"
 
+msgid "Reset app settings"
+msgstr ""
+
+msgid ""
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
+msgstr ""
+
 msgid "Select configuration items"
 msgstr ""
 
@@ -49,19 +58,26 @@ msgstr "Fonds d'écran"
 msgid "Extensions"
 msgstr "Extensions"
 
+msgid "System settings"
+msgstr ""
+
 msgid "Desktop"
 msgstr "Bureau"
 
 msgid "File manager bookmarks"
 msgstr ""
 
-msgid "Custom folders"
+msgid "Custom folders and files"
 msgstr ""
 
-msgid "Select custom folders to include in the configuration archive."
+msgid ""
+"Select custom folders and files to include in the configuration archive."
 msgstr ""
 
 msgid "Add folder"
+msgstr ""
+
+msgid "Add file"
 msgstr ""
 
 msgid "Remove"
@@ -293,8 +309,11 @@ msgstr ""
 msgid "Cancel"
 msgstr "Annuler"
 
-msgid "Save Desktop files"
-msgstr "Fichiers Save Desktop"
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
 
 # Translation key: importing_config_status
 msgid ""
@@ -487,6 +506,9 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "Lien github des traducteurs"
+
+#~ msgid "Save Desktop files"
+#~ msgstr "Fichiers Save Desktop"
 
 #~ msgid "Flatpak apps data selection"
 #~ msgstr "Sélection des données des applications Flatpak"

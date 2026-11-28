@@ -25,6 +25,15 @@ msgstr "Şuanki ayarları kaydet"
 msgid "Set the file name"
 msgstr "Dosya adı"
 
+msgid "Reset app settings"
+msgstr ""
+
+msgid ""
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
+msgstr ""
+
 msgid "Select configuration items"
 msgstr "Ayarlama seç"
 
@@ -49,19 +58,26 @@ msgstr "Arka Planlar"
 msgid "Extensions"
 msgstr "Uzantılar"
 
+msgid "System settings"
+msgstr ""
+
 msgid "Desktop"
 msgstr "Masaüstü"
 
 msgid "File manager bookmarks"
 msgstr "Dosya yöneticisi imleri"
 
-msgid "Custom folders"
+msgid "Custom folders and files"
 msgstr ""
 
-msgid "Select custom folders to include in the configuration archive."
+msgid ""
+"Select custom folders and files to include in the configuration archive."
 msgstr ""
 
 msgid "Add folder"
+msgstr ""
+
+msgid "Add file"
 msgstr ""
 
 msgid "Remove"
@@ -295,8 +311,11 @@ msgstr "Klasörden aktar"
 msgid "Cancel"
 msgstr "İptal et"
 
-msgid "Save Desktop files"
-msgstr "Save Desktop dosyaları"
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
 
 # Translation key: importing_config_status
 msgid ""
@@ -523,6 +542,9 @@ msgid "Translator credits"
 msgstr ""
 "Batmanly https://github.com/batmanly\n"
 "Sabri Ünal https://github.com/yakushabb"
+
+#~ msgid "Save Desktop files"
+#~ msgstr "Save Desktop dosyaları"
 
 #~ msgid "Flatpak apps data selection"
 #~ msgstr "Flatpak uygulamaları veri seçimi"

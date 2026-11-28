@@ -26,6 +26,15 @@ msgstr "Зберегти поточну конфігурацію"
 msgid "Set the file name"
 msgstr "Задайте ім'я файлу"
 
+msgid "Reset app settings"
+msgstr ""
+
+msgid ""
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
+msgstr ""
+
 msgid "Select configuration items"
 msgstr ""
 
@@ -50,19 +59,26 @@ msgstr "Шпалери"
 msgid "Extensions"
 msgstr "Розширення"
 
+msgid "System settings"
+msgstr ""
+
 msgid "Desktop"
 msgstr "Робочий стіл"
 
 msgid "File manager bookmarks"
 msgstr ""
 
-msgid "Custom folders"
+msgid "Custom folders and files"
 msgstr ""
 
-msgid "Select custom folders to include in the configuration archive."
+msgid ""
+"Select custom folders and files to include in the configuration archive."
 msgstr ""
 
 msgid "Add folder"
+msgstr ""
+
+msgid "Add file"
 msgstr ""
 
 msgid "Remove"
@@ -291,8 +307,11 @@ msgstr "Імпортувати з теки"
 msgid "Cancel"
 msgstr "Скасувати"
 
-msgid "Save Desktop files"
-msgstr "Файли Save Desktop"
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
 
 # Translation key: importing_config_status
 msgid ""
@@ -506,6 +525,9 @@ msgid "Translator credits"
 msgstr ""
 "Kefir2105 https://github.com/Kefir2105\n"
 "volkov <volkovissocool@gmail.com>"
+
+#~ msgid "Save Desktop files"
+#~ msgstr "Файли Save Desktop"
 
 #~ msgid "Flatpak apps data selection"
 #~ msgstr "Обирання даних Flatpak додатків"

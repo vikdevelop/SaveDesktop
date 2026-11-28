@@ -25,6 +25,15 @@ msgstr "Guardar la configuración actual"
 msgid "Set the file name"
 msgstr "Establecer el nombre del archivo"
 
+msgid "Reset app settings"
+msgstr ""
+
+msgid ""
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
+msgstr ""
+
 msgid "Select configuration items"
 msgstr "Selecciona los artículos de configuración"
 
@@ -51,22 +60,27 @@ msgstr "Fondos de pantalla"
 msgid "Extensions"
 msgstr "Extensiones"
 
+msgid "System settings"
+msgstr ""
+
 msgid "Desktop"
 msgstr "Escritorio"
 
 msgid "File manager bookmarks"
 msgstr "Marcadores del gestor de archivos"
 
-msgid "Custom folders"
-msgstr "Carpetas personalizadas"
-
-msgid "Select custom folders to include in the configuration archive."
+msgid "Custom folders and files"
 msgstr ""
-"Selecciona las carpetas personalizadas que se incluirán en el archivador de "
-"configuración."
+
+msgid ""
+"Select custom folders and files to include in the configuration archive."
+msgstr ""
 
 msgid "Add folder"
 msgstr "Añadir carpeta"
+
+msgid "Add file"
+msgstr ""
 
 msgid "Remove"
 msgstr "Quitar"
@@ -306,8 +320,11 @@ msgstr "Importar desde carpeta"
 msgid "Cancel"
 msgstr "Cancelar"
 
-msgid "Save Desktop files"
-msgstr "Archivos al Guardar Escritorio"
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
 
 # Translation key: importing_config_status
 msgid ""
@@ -541,6 +558,17 @@ msgid "Translator credits"
 msgstr ""
 "Javier Serrador <fserrador@gmail.com>, 2026\n"
 "gallegonovato <fran-carro@hotmail.es>"
+
+#~ msgid "Custom folders"
+#~ msgstr "Carpetas personalizadas"
+
+#~ msgid "Select custom folders to include in the configuration archive."
+#~ msgstr ""
+#~ "Selecciona las carpetas personalizadas que se incluirán en el archivador "
+#~ "de configuración."
+
+#~ msgid "Save Desktop files"
+#~ msgstr "Archivos al Guardar Escritorio"
 
 #~ msgid "Flatpak apps data selection"
 #~ msgstr "Selección de datos de aplicaciones Flatpak"

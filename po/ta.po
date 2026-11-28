@@ -25,6 +25,15 @@ msgstr "தற்போதைய உள்ளமைவைச் சேமி"
 msgid "Set the file name"
 msgstr "கோப்புப் பெயரை அமை"
 
+msgid "Reset app settings"
+msgstr ""
+
+msgid ""
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
+msgstr ""
+
 msgid "Select configuration items"
 msgstr ""
 
@@ -49,19 +58,26 @@ msgstr "பின்னணிகள்"
 msgid "Extensions"
 msgstr "நீட்டிப்புகள்"
 
+msgid "System settings"
+msgstr ""
+
 msgid "Desktop"
 msgstr "பணிமேடை"
 
 msgid "File manager bookmarks"
 msgstr ""
 
-msgid "Custom folders"
+msgid "Custom folders and files"
 msgstr ""
 
-msgid "Select custom folders to include in the configuration archive."
+msgid ""
+"Select custom folders and files to include in the configuration archive."
 msgstr ""
 
 msgid "Add folder"
+msgstr ""
+
+msgid "Add file"
 msgstr ""
 
 msgid "Remove"
@@ -292,8 +308,11 @@ msgstr "கோப்புறையிலிருந்து இறக்க�
 msgid "Cancel"
 msgstr "கைவிடு"
 
-msgid "Save Desktop files"
-msgstr "சேமிபணிமேடை கோப்புகள்"
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
 
 # Translation key: importing_config_status
 msgid ""
@@ -515,6 +534,9 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "தமிழ்நேரம் <https://TamilNeram.github.io>"
+
+#~ msgid "Save Desktop files"
+#~ msgstr "சேமிபணிமேடை கோப்புகள்"
 
 #~ msgid "Flatpak apps data selection"
 #~ msgstr "தட்டைகட்டு பயன்பாடுகள் தரவுத் தேர்வு"

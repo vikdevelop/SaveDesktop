@@ -25,6 +25,15 @@ msgstr "Guardar a configuração atual"
 msgid "Set the file name"
 msgstr "Definir o nome do ficheiro"
 
+msgid "Reset app settings"
+msgstr ""
+
+msgid ""
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
+msgstr ""
+
 msgid "Select configuration items"
 msgstr "Selecionar itens da configuração"
 
@@ -51,21 +60,27 @@ msgstr "Papéis de parede"
 msgid "Extensions"
 msgstr "Extensões"
 
+msgid "System settings"
+msgstr ""
+
 msgid "Desktop"
 msgstr "Ambiente de trabalho"
 
 msgid "File manager bookmarks"
 msgstr "Marcadores do gestor de ficheiros"
 
-msgid "Custom folders"
-msgstr "Pastas personalizadas"
-
-msgid "Select custom folders to include in the configuration archive."
+msgid "Custom folders and files"
 msgstr ""
-"Seleciona as pastas personalizadas a incluir no arquivo de configuração."
+
+msgid ""
+"Select custom folders and files to include in the configuration archive."
+msgstr ""
 
 msgid "Add folder"
 msgstr "Adicionar pasta"
+
+msgid "Add file"
+msgstr ""
 
 msgid "Remove"
 msgstr "Remover"
@@ -306,8 +321,11 @@ msgstr "Importar de pasta"
 msgid "Cancel"
 msgstr "Cancelar"
 
-msgid "Save Desktop files"
-msgstr "Ficheiros do Save Desktop"
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
 
 # Translation key: importing_config_status
 msgid ""
@@ -537,6 +555,16 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "BlackSpirits https://blackspirits.github.io/"
+
+#~ msgid "Custom folders"
+#~ msgstr "Pastas personalizadas"
+
+#~ msgid "Select custom folders to include in the configuration archive."
+#~ msgstr ""
+#~ "Seleciona as pastas personalizadas a incluir no arquivo de configuração."
+
+#~ msgid "Save Desktop files"
+#~ msgstr "Ficheiros do Save Desktop"
 
 #~ msgid "Flatpak apps data selection"
 #~ msgstr "Seleção de dados de apps Flatpak"
