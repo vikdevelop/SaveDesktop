@@ -25,6 +25,15 @@ msgstr "Die aktuelle Konfiguration speichern"
 msgid "Set the file name"
 msgstr "Den Dateinamen festlegen"
 
+msgid "Reset app settings"
+msgstr ""
+
+msgid ""
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
+msgstr ""
+
 msgid "Select configuration items"
 msgstr "Konfigurationselemente auswählen"
 
@@ -51,22 +60,27 @@ msgstr "Hintergründe"
 msgid "Extensions"
 msgstr "Erweiterungen"
 
+msgid "System settings"
+msgstr ""
+
 msgid "Desktop"
 msgstr "Desktop"
 
 msgid "File manager bookmarks"
 msgstr "Dateimanager-Lesezeichen"
 
-msgid "Custom folders"
-msgstr "Benutzerdefinierte Ordner"
-
-msgid "Select custom folders to include in the configuration archive."
+msgid "Custom folders and files"
 msgstr ""
-"Benutzerdefinierte Ordner auswählen, die in das Konfigurationsarchiv "
-"aufgenommen werden sollen."
+
+msgid ""
+"Select custom folders and files to include in the configuration archive."
+msgstr ""
 
 msgid "Add folder"
 msgstr "Ordner hinzufügen"
+
+msgid "Add file"
+msgstr ""
 
 msgid "Remove"
 msgstr "Entfernen"
@@ -308,8 +322,11 @@ msgstr "Aus Ordner importieren"
 msgid "Cancel"
 msgstr "Abbrechen"
 
-msgid "Save Desktop files"
-msgstr "Save Desktop Dateien"
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
 
 # Translation key: importing_config_status
 msgid ""
@@ -543,6 +560,17 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "Danksagungen an Übersetzer"
+
+#~ msgid "Custom folders"
+#~ msgstr "Benutzerdefinierte Ordner"
+
+#~ msgid "Select custom folders to include in the configuration archive."
+#~ msgstr ""
+#~ "Benutzerdefinierte Ordner auswählen, die in das Konfigurationsarchiv "
+#~ "aufgenommen werden sollen."
+
+#~ msgid "Save Desktop files"
+#~ msgstr "Save Desktop Dateien"
 
 #~ msgid "Flatpak apps data selection"
 #~ msgstr "Datenauswahl für Flatpak-Apps"

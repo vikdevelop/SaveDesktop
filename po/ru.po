@@ -26,6 +26,15 @@ msgstr "Сохранить текущую конфигурацию"
 msgid "Set the file name"
 msgstr "Задайте имя файла"
 
+msgid "Reset app settings"
+msgstr ""
+
+msgid ""
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
+msgstr ""
+
 msgid "Select configuration items"
 msgstr "Выберите элементы конфигурации"
 
@@ -52,20 +61,27 @@ msgstr "Фоны"
 msgid "Extensions"
 msgstr "Расширения"
 
+msgid "System settings"
+msgstr ""
+
 msgid "Desktop"
 msgstr "Рабочий стол"
 
 msgid "File manager bookmarks"
 msgstr "Закладки файлового менеджера"
 
-msgid "Custom folders"
-msgstr "Пользовательские папки"
+msgid "Custom folders and files"
+msgstr ""
 
-msgid "Select custom folders to include in the configuration archive."
-msgstr "Выберите пользовательские папки для включения в архив конфигурации."
+msgid ""
+"Select custom folders and files to include in the configuration archive."
+msgstr ""
 
 msgid "Add folder"
 msgstr "Добавить папку"
+
+msgid "Add file"
+msgstr ""
 
 msgid "Remove"
 msgstr "Удалить"
@@ -304,8 +320,11 @@ msgstr "Импорт из папки"
 msgid "Cancel"
 msgstr "Отменить"
 
-msgid "Save Desktop files"
-msgstr "Файлы Save Desktop"
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
 
 # Translation key: importing_config_status
 msgid ""
@@ -536,6 +555,15 @@ msgid "Translator credits"
 msgstr ""
 "voron <voron@duck.com>\n"
 "volkov <volkovissocool@gmail.com>"
+
+#~ msgid "Custom folders"
+#~ msgstr "Пользовательские папки"
+
+#~ msgid "Select custom folders to include in the configuration archive."
+#~ msgstr "Выберите пользовательские папки для включения в архив конфигурации."
+
+#~ msgid "Save Desktop files"
+#~ msgstr "Файлы Save Desktop"
 
 #~ msgid "Flatpak apps data selection"
 #~ msgstr "Выбор данных приложений Flatpak"

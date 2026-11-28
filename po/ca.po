@@ -25,6 +25,15 @@ msgstr "Desa la configuració actual"
 msgid "Set the file name"
 msgstr "Nom del fitxer"
 
+msgid "Reset app settings"
+msgstr ""
+
+msgid ""
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
+msgstr ""
+
 msgid "Select configuration items"
 msgstr "Trieu els elements de configuració"
 
@@ -51,21 +60,27 @@ msgstr "Fons d'escriptori"
 msgid "Extensions"
 msgstr "Complements"
 
+msgid "System settings"
+msgstr ""
+
 msgid "Desktop"
 msgstr "Escriptori"
 
 msgid "File manager bookmarks"
 msgstr "Favorits de l'explorador de fitxers"
 
-msgid "Custom folders"
-msgstr "Carpetes addicionals"
-
-msgid "Select custom folders to include in the configuration archive."
+msgid "Custom folders and files"
 msgstr ""
-"Trieu quines carpetes addicionals incloure dins el fitxer de configuració."
+
+msgid ""
+"Select custom folders and files to include in the configuration archive."
+msgstr ""
 
 msgid "Add folder"
 msgstr "Afegeix una carpeta"
+
+msgid "Add file"
+msgstr ""
 
 msgid "Remove"
 msgstr "Suprimeix"
@@ -303,8 +318,11 @@ msgstr "Des d'una carpeta"
 msgid "Cancel"
 msgstr "Cancel·la"
 
-msgid "Save Desktop files"
-msgstr "Fitxers del Save Desktop"
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
 
 # Translation key: importing_config_status
 msgid ""
@@ -533,6 +551,16 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "BennyBeat https://github.com/BennyBeat"
+
+#~ msgid "Custom folders"
+#~ msgstr "Carpetes addicionals"
+
+#~ msgid "Select custom folders to include in the configuration archive."
+#~ msgstr ""
+#~ "Trieu quines carpetes addicionals incloure dins el fitxer de configuració."
+
+#~ msgid "Save Desktop files"
+#~ msgstr "Fitxers del Save Desktop"
 
 #~ msgid "Flatpak apps data selection"
 #~ msgstr "Selecció de dades d'aplicacions Flatpak"

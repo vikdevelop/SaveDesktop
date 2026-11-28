@@ -25,6 +25,15 @@ msgstr "वर्तमान विन्यास सहेजें"
 msgid "Set the file name"
 msgstr "फाइल नाम निर्धारित करें"
 
+msgid "Reset app settings"
+msgstr ""
+
+msgid ""
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
+msgstr ""
+
 msgid "Select configuration items"
 msgstr ""
 
@@ -49,19 +58,26 @@ msgstr "पृष्ठभूमि"
 msgid "Extensions"
 msgstr "विस्तार"
 
+msgid "System settings"
+msgstr ""
+
 msgid "Desktop"
 msgstr "डेस्कटॉप"
 
 msgid "File manager bookmarks"
 msgstr ""
 
-msgid "Custom folders"
+msgid "Custom folders and files"
 msgstr ""
 
-msgid "Select custom folders to include in the configuration archive."
+msgid ""
+"Select custom folders and files to include in the configuration archive."
 msgstr ""
 
 msgid "Add folder"
+msgstr ""
+
+msgid "Add file"
 msgstr ""
 
 msgid "Remove"
@@ -291,8 +307,11 @@ msgstr ""
 msgid "Cancel"
 msgstr "रद्द करें"
 
-msgid "Save Desktop files"
-msgstr "Save Desktop फाइलें"
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
 
 # Translation key: importing_config_status
 msgid ""
@@ -501,6 +520,9 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "Scrambled777 <weblate.scrambled777@simplelogin.com>"
+
+#~ msgid "Save Desktop files"
+#~ msgstr "Save Desktop फाइलें"
 
 #~ msgid "Flatpak apps data selection"
 #~ msgstr "फ्लैटपैक ऐप्स डेटा चयन"

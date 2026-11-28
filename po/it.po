@@ -25,6 +25,15 @@ msgstr "Salva la configurazione corrente"
 msgid "Set the file name"
 msgstr "Impostare il nome file"
 
+msgid "Reset app settings"
+msgstr ""
+
+msgid ""
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
+msgstr ""
+
 msgid "Select configuration items"
 msgstr "Seleziona gli elementi di configurazione"
 
@@ -51,22 +60,27 @@ msgstr "Sfondi"
 msgid "Extensions"
 msgstr "Estensioni"
 
+msgid "System settings"
+msgstr ""
+
 msgid "Desktop"
 msgstr "Desktop"
 
 msgid "File manager bookmarks"
 msgstr "Segnalibri del file manager"
 
-msgid "Custom folders"
-msgstr "Cartelle personalizzate"
-
-msgid "Select custom folders to include in the configuration archive."
+msgid "Custom folders and files"
 msgstr ""
-"Seleziona le cartelle personalizzate da includere nell'archivio di "
-"configurazione."
+
+msgid ""
+"Select custom folders and files to include in the configuration archive."
+msgstr ""
 
 msgid "Add folder"
 msgstr "Aggiungi cartella"
+
+msgid "Add file"
+msgstr ""
 
 msgid "Remove"
 msgstr "Rimuovi"
@@ -110,7 +124,8 @@ msgstr ""
 "notifica di sistema. Puoi anche visualizzare l'avanzamento qui sotto."
 
 msgid "Installation queue is empty. Nothing new to install."
-msgstr "La coda di installazione è vuota. Non c'è nulla di nuovo da installare."
+msgstr ""
+"La coda di installazione è vuota. Non c'è nulla di nuovo da installare."
 
 msgid "Copying the Flatpak's user data to ~/.var/app"
 msgstr "Copia dei dati utente di Flatpak in ~/.var/app"
@@ -305,8 +320,11 @@ msgstr "Importa dalla cartella"
 msgid "Cancel"
 msgstr "Cancella"
 
-msgid "Save Desktop files"
-msgstr "Salva i file del desktop"
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
 
 # Translation key: importing_config_status
 msgid ""
@@ -537,6 +555,17 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "Albano Battistella https://github.com/albanobattistella"
+
+#~ msgid "Custom folders"
+#~ msgstr "Cartelle personalizzate"
+
+#~ msgid "Select custom folders to include in the configuration archive."
+#~ msgstr ""
+#~ "Seleziona le cartelle personalizzate da includere nell'archivio di "
+#~ "configurazione."
+
+#~ msgid "Save Desktop files"
+#~ msgstr "Salva i file del desktop"
 
 #~ msgid "Flatpak apps data selection"
 #~ msgstr "Selezione dei dati delle app Flatpak"

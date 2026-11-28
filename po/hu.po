@@ -25,6 +25,15 @@ msgstr "Jelenlegi konfiguráció mentése"
 msgid "Set the file name"
 msgstr "Fájlnév megadása"
 
+msgid "Reset app settings"
+msgstr ""
+
+msgid ""
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
+msgstr ""
+
 msgid "Select configuration items"
 msgstr ""
 
@@ -49,19 +58,26 @@ msgstr "Hátterek"
 msgid "Extensions"
 msgstr ""
 
+msgid "System settings"
+msgstr ""
+
 msgid "Desktop"
 msgstr ""
 
 msgid "File manager bookmarks"
 msgstr ""
 
-msgid "Custom folders"
+msgid "Custom folders and files"
 msgstr ""
 
-msgid "Select custom folders to include in the configuration archive."
+msgid ""
+"Select custom folders and files to include in the configuration archive."
 msgstr ""
 
 msgid "Add folder"
+msgstr ""
+
+msgid "Add file"
 msgstr ""
 
 msgid "Remove"
@@ -277,8 +293,11 @@ msgstr ""
 msgid "Cancel"
 msgstr "Mégsem"
 
-msgid "Save Desktop files"
-msgstr "Save Desktop fájlok"
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
 
 # Translation key: importing_config_status
 msgid ""
@@ -470,6 +489,9 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "Daniel Uhrinyi https://github.com/danieluhrinyi"
+
+#~ msgid "Save Desktop files"
+#~ msgstr "Save Desktop fájlok"
 
 #~ msgid "From now on, you can sync the config from the menu in the header bar"
 #~ msgstr "Ezentúl szinkronizálhatod a konfigurációt a fejlécsáv menüjéből"

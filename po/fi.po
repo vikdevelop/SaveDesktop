@@ -25,6 +25,15 @@ msgstr "Tallenna nykyiset määritykset"
 msgid "Set the file name"
 msgstr "Aseta tiedostonimi"
 
+msgid "Reset app settings"
+msgstr ""
+
+msgid ""
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
+msgstr ""
+
 msgid "Select configuration items"
 msgstr "Valitse asetuskohteet"
 
@@ -51,20 +60,27 @@ msgstr "Taustakuvat"
 msgid "Extensions"
 msgstr "Laajennukset"
 
+msgid "System settings"
+msgstr ""
+
 msgid "Desktop"
 msgstr "Työpöytä"
 
 msgid "File manager bookmarks"
 msgstr "Tiedostonhallinnan kirjanmerkit"
 
-msgid "Custom folders"
-msgstr "Mukautetut kansiot"
+msgid "Custom folders and files"
+msgstr ""
 
-msgid "Select custom folders to include in the configuration archive."
-msgstr "Valitse määritysarkistoon sisällytettävät mukautetut kansiot."
+msgid ""
+"Select custom folders and files to include in the configuration archive."
+msgstr ""
 
 msgid "Add folder"
 msgstr "Lisää kansio"
+
+msgid "Add file"
+msgstr ""
 
 msgid "Remove"
 msgstr "Poista"
@@ -290,8 +306,11 @@ msgstr "Tuo kansiosta"
 msgid "Cancel"
 msgstr "Peru"
 
-msgid "Save Desktop files"
-msgstr "Save Desktop-tiedostot"
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
 
 # Translation key: importing_config_status
 msgid ""
@@ -484,6 +503,15 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "Name jiri.gronroos+l10n@iki.fi"
+
+#~ msgid "Custom folders"
+#~ msgstr "Mukautetut kansiot"
+
+#~ msgid "Select custom folders to include in the configuration archive."
+#~ msgstr "Valitse määritysarkistoon sisällytettävät mukautetut kansiot."
+
+#~ msgid "Save Desktop files"
+#~ msgstr "Save Desktop-tiedostot"
 
 #~ msgid "Flatpak apps data selection"
 #~ msgstr "Flatpak-sovellusten datavalinta"

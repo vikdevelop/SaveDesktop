@@ -25,6 +25,15 @@ msgstr "Huidige instellingen opslaan"
 msgid "Set the file name"
 msgstr "Geef het bestand een naam"
 
+msgid "Reset app settings"
+msgstr ""
+
+msgid ""
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
+msgstr ""
+
 msgid "Select configuration items"
 msgstr "Kies instellingenitems"
 
@@ -51,20 +60,27 @@ msgstr "Achtergronden"
 msgid "Extensions"
 msgstr "Uitbreidingen"
 
+msgid "System settings"
+msgstr ""
+
 msgid "Desktop"
 msgstr "Bureaublad"
 
 msgid "File manager bookmarks"
 msgstr "Bladwijzers van bestandsbeheerder"
 
-msgid "Custom folders"
-msgstr "Zelfgekozen mappen"
+msgid "Custom folders and files"
+msgstr ""
 
-msgid "Select custom folders to include in the configuration archive."
-msgstr "Kies de mappen die u wilt toevoegen aan het archief."
+msgid ""
+"Select custom folders and files to include in the configuration archive."
+msgstr ""
 
 msgid "Add folder"
 msgstr "Map toevoegen"
+
+msgid "Add file"
+msgstr ""
 
 msgid "Remove"
 msgstr "Verwijderen"
@@ -303,8 +319,11 @@ msgstr "Importeren uit map"
 msgid "Cancel"
 msgstr "Annuleren"
 
-msgid "Save Desktop files"
-msgstr "Save Desktop-bestanden"
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
 
 # Translation key: importing_config_status
 msgid ""
@@ -528,6 +547,15 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "https://github.com/Vistaus"
+
+#~ msgid "Custom folders"
+#~ msgstr "Zelfgekozen mappen"
+
+#~ msgid "Select custom folders to include in the configuration archive."
+#~ msgstr "Kies de mappen die u wilt toevoegen aan het archief."
+
+#~ msgid "Save Desktop files"
+#~ msgstr "Save Desktop-bestanden"
 
 #~ msgid "From now on, you can sync the config from the menu in the header bar"
 #~ msgstr ""

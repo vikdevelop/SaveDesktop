@@ -25,6 +25,15 @@ msgstr "Simpan konfigurasi saat ini"
 msgid "Set the file name"
 msgstr "Tetapkan nama berkas"
 
+msgid "Reset app settings"
+msgstr ""
+
+msgid ""
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
+msgstr ""
+
 msgid "Select configuration items"
 msgstr "Pilih item konfigurasi"
 
@@ -51,20 +60,27 @@ msgstr "Latar Belakang"
 msgid "Extensions"
 msgstr "Ekstensi"
 
+msgid "System settings"
+msgstr ""
+
 msgid "Desktop"
 msgstr "Desktop"
 
 msgid "File manager bookmarks"
 msgstr "Bookmark manajer berkas"
 
-msgid "Custom folders"
-msgstr "Folder kustom"
+msgid "Custom folders and files"
+msgstr ""
 
-msgid "Select custom folders to include in the configuration archive."
-msgstr "Pilih folder kustom untuk disertakan dalam arsip konfigurasi."
+msgid ""
+"Select custom folders and files to include in the configuration archive."
+msgstr ""
 
 msgid "Add folder"
 msgstr "Tambah folder"
+
+msgid "Add file"
+msgstr ""
 
 msgid "Remove"
 msgstr "Hapus"
@@ -302,8 +318,11 @@ msgstr "Impor dari folder"
 msgid "Cancel"
 msgstr "Batal"
 
-msgid "Save Desktop files"
-msgstr "Berkas Save Desktop"
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
 
 # Translation key: importing_config_status
 msgid ""
@@ -534,6 +553,15 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "Kredit penerjemah"
+
+#~ msgid "Custom folders"
+#~ msgstr "Folder kustom"
+
+#~ msgid "Select custom folders to include in the configuration archive."
+#~ msgstr "Pilih folder kustom untuk disertakan dalam arsip konfigurasi."
+
+#~ msgid "Save Desktop files"
+#~ msgstr "Berkas Save Desktop"
 
 #~ msgid "From now on, you can sync the config from the menu in the header bar"
 #~ msgstr ""

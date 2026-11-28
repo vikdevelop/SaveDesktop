@@ -25,6 +25,15 @@ msgstr "Salvesta praegused seadistused"
 msgid "Set the file name"
 msgstr "Sisesta faili nimi"
 
+msgid "Reset app settings"
+msgstr ""
+
+msgid ""
+"You will lose all of the app's preferences and settings (e.g. periodic "
+"saving or synchronization settings). Your existing archives, whether stored "
+"in the cloud or locally, will remain unaffected."
+msgstr ""
+
 msgid "Select configuration items"
 msgstr "Vali seadistuse elemendid"
 
@@ -51,20 +60,27 @@ msgstr "Taustapildid"
 msgid "Extensions"
 msgstr "Lisamoodulid"
 
+msgid "System settings"
+msgstr ""
+
 msgid "Desktop"
 msgstr "Töölaud"
 
 msgid "File manager bookmarks"
 msgstr "Failihalduri järjehoidjad"
 
-msgid "Custom folders"
-msgstr "Kohandatud kaustad"
+msgid "Custom folders and files"
+msgstr ""
 
-msgid "Select custom folders to include in the configuration archive."
-msgstr "Vali kaustad, mida tahad aseadistsute arhiivi lisada."
+msgid ""
+"Select custom folders and files to include in the configuration archive."
+msgstr ""
 
 msgid "Add folder"
 msgstr "Lisa kaust"
+
+msgid "Add file"
+msgstr ""
 
 msgid "Remove"
 msgstr "Eemalda"
@@ -300,8 +316,11 @@ msgstr "Impordi kaustast"
 msgid "Cancel"
 msgstr "Katkesta"
 
-msgid "Save Desktop files"
-msgstr "Save Desktopi failid"
+msgid "Save Desktop Archive"
+msgstr ""
+
+msgid "This archive format is not supported."
+msgstr ""
 
 # Translation key: importing_config_status
 msgid ""
@@ -525,6 +544,15 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "Priit Jõerüüt 2025-2026"
+
+#~ msgid "Custom folders"
+#~ msgstr "Kohandatud kaustad"
+
+#~ msgid "Select custom folders to include in the configuration archive."
+#~ msgstr "Vali kaustad, mida tahad aseadistsute arhiivi lisada."
+
+#~ msgid "Save Desktop files"
+#~ msgstr "Save Desktopi failid"
 
 #~ msgid "Flatpak apps data selection"
 #~ msgstr "Vali Flatpaki rakendused, mille andmed tahad kaasata"
