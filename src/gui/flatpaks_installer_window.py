@@ -41,6 +41,15 @@ class FlatpaksWindow(Adw.ApplicationWindow):
         self.status_page.set_description(_("You can continue using your computer; everything runs in the background. Once the installation of your Flatpak apps and, if applicable, your user data is complete, a message will appear here and you’ll also see a system notification. You can also show the progress below."))
         self.winBox.append(self.status_page)
 
+        # Dedicated label for the currently installing app
+        self.current_app_label = Gtk.Label(label="")
+        self.current_app_label.add_css_class("caption")
+        self.current_app_label.add_css_class("dim-label")
+        self.current_app_label.set_margin_start(20)
+        self.current_app_label.set_margin_end(20)
+        self.current_app_label.set_margin_bottom(4)
+        self.winBox.append(self.current_app_label)
+
         self.progress_bar = Gtk.ProgressBar()
         # Add some margins so it doesn't touch the edges of the window
         self.progress_bar.set_margin_start(20)
@@ -117,6 +126,18 @@ class FlatpaksWindow(Adw.ApplicationWindow):
             self.send_completion_notification()
             cleanup_thread = threading.Thread(target=self.cache_cleanup)
             cleanup_thread.start()
+
+        # --- NEW STUFF: Update the dedicated label when an app starts installing ---
+        match_installing = re.search(r"↓ Installing (.*) \((\d+)/(\d+)\)", text)
+        if match_installing:
+            app = match_installing.group(1)
+            current = match_installing.group(2)
+            total = match_installing.group(3)
+
+            translated_status = _("↓ Installing {app} ({current}/{total})").format(
+                app=app, current=current, total=total
+            )
+            self.current_app_label.set_text(translated_status)
 
         # Pulse effect for ANY active operation
         if any(keyword in text for keyword in ["↓ Installing", "[COPY]", "[REMOVE]"]):
