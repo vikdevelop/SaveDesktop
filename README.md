@@ -27,7 +27,7 @@ It can save your themes, icons, fonts, settings, wallpapers (even dynamic ones),
 - Include **Flatpak apps and user data**
 - Restore everything in one click
 - Sync with cloud folders
-- Works with **GNOME, KDE Plasma, Xfce, Cinnamon, Budgie, COSMIC (GNOME and Rust version), Pantheon, MATE, Deepin, LXQt, Niri** and **Hyprland**
+- Works with **GNOME, KDE Plasma, Xfce, Cinnamon, Budgie, COSMIC (GNOME and Rust version), Pantheon, MATE, Deepin, LXQt, Niri**, **Phosh** and **Hyprland**
 
 <details>
   <summary><b>Full list of supported desktops & directories</b></summary>
@@ -130,6 +130,11 @@ It can save your themes, icons, fonts, settings, wallpapers (even dynamic ones),
   - **Hyprland**
   ```
   - ~/.config/hypr
+  ```
+  - **Phosh**
+  ```
+  - ~/.config/phosh
+  - ~/.local/share/squeekboard
   ```
 </details>
 
