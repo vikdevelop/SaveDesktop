@@ -74,7 +74,7 @@ ENVIRONMENTS = {
     "ubuntu:GNOME": {"de_name": "GNOME", "dirs": GNOME_DIRS},
     "zorin:GNOME": {"de_name": "GNOME", "dirs": GNOME_DIRS},
     "Pantheon": {"de_name": "Pantheon", "dirs": [(f"{home}/.config/plank", "plank"), (f"{home}/.config/marlin", "marlin")]},
-    "X-Cinnamon": {"de_name": "Cinnamon", "dirs": [(f"{home}/.config/nemo", "nemo"), (f"{home}/.local/share/cinnamon", "cinnamon"), (f"{home}/.cinnamon", ".cinnamon")]},
+    "X-Cinnamon": {"de_name": "Cinnamon", "dirs": [(f"{home}/.config/nemo", "nemo"), (f"{home}/.config/cinnamon", "cinnamon-config"), (f"{home}/.local/share/cinnamon", "cinnamon"), (f"{home}/.cinnamon", ".cinnamon")]},
     "Budgie": {"de_name": "Budgie", "dirs": BUDGIE_DIRS},
     "Budgie:GNOME": {"de_name": "Budgie", "dirs": BUDGIE_DIRS},
     "pop:GNOME": {"de_name": "COSMIC (Old)", "dirs": [(f"{home}/.config/pop-shell", "pop-shell"), (f"{home}/.local/share/nautilus", "nautilus")]},
