@@ -1,4 +1,4 @@
-import os, shutil, subprocess, json, glob
+import os, shutil, subprocess, json, glob, re
 from gi.repository import GLib
 from savedesktop.globals import *
 from pathlib import Path
@@ -427,12 +427,17 @@ class Import:
                 folders_list = [item.name for item in base_src.iterdir() if item.is_dir()]
 
             for item in folders_list:
-                # 1. Target path (expands any ‘~’ to the home directory)
-                dst = Path(os.path.abspath(os.path.expanduser(item)))
+                old_dst = Path(item)
+                dst = Path(re.sub(r"^(/var)?/home/[^/]+", str(home), str(old_dst)))
 
-                # 2. Removes the root character (‘/’) so that the path can be correctly appended to Custom_Dirs
+                old_rel_path = old_dst.relative_to(old_dst.anchor)
+                old_src = base_src / old_rel_path
+
                 rel_path = dst.relative_to(dst.anchor)
                 src = base_src / rel_path
+
+                # Rename the path with old username to the path with new username
+                shutil.move(old_src, src)
 
                 if src.exists():
                     try:

@@ -36,7 +36,7 @@ class CustomDirsDialog(Adw.AlertDialog):
         self._show_add_section()
 
     def _get_resource(self):
-        if settings["custom-dirs"]:
+        if not "Custom_Dirs" in self.items_list:
             return settings.get_strv("custom-dirs")
         else:
             sorted_dirs = sorted(
