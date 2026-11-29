@@ -1,7 +1,7 @@
 import gi, sys, os, subprocess
 gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
-from gi.repository import Gtk, Adw, Gio, GLib
+from gi.repository import Gtk, Adw, Gio, GLib, Pango
 from savedesktop.globals import *
 
 # dialog for showing custom dirs
@@ -193,8 +193,13 @@ class CustomDirsDialog(Adw.AlertDialog):
 
             while child is not None:
                 if isinstance(child, Adw.ActionRow):
-                    title = child.get_title()
-                    if title:
+                    raw_title = child.get_title()
+                    if raw_title:
+                        try:
+                            _, _, title, _ = Pango.parse_markup(raw_title, -1, '\0')
+                        except GLib.Error:
+                            title = raw_title
+
                         new_list.append(title)
 
                 child = child.get_next_sibling()
