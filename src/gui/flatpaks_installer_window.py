@@ -42,7 +42,7 @@ class FlatpaksWindow(Adw.ApplicationWindow):
         self.winBox.append(self.status_page)
 
         # Dedicated label for the currently installing app
-        self.current_app_label = Gtk.Label(label="")
+        self.current_app_label = Gtk.Label(label=" ")
         self.current_app_label.add_css_class("caption")
         self.current_app_label.add_css_class("dim-label")
         self.current_app_label.set_margin_start(20)
@@ -123,17 +123,19 @@ class FlatpaksWindow(Adw.ApplicationWindow):
         # Full completion
         if "✔ All operations have been completed successfully." in text or "There's no need to install any new apps, since they're all available on your system." in text:
             self.progress_bar.set_fraction(1.0)
+            self.winBox.remove(self.current_app_label)
             self.send_completion_notification()
             cleanup_thread = threading.Thread(target=self.cache_cleanup)
             cleanup_thread.start()
 
-        # --- NEW STUFF: Update the dedicated label when an app starts installing ---
+        # Update the dedicated label when an app starts installing ---
         match_installing = re.search(r"↓ Installing (.*) \((\d+)/(\d+)\)", text)
         if match_installing:
             app = match_installing.group(1)
             current = match_installing.group(2)
             total = match_installing.group(3)
 
+            print(f"[DEBUG LABEL] Matched! App: {app}, {current}/{total}")
             translated_status = _("↓ Installing {app} ({current}/{total})").format(
                 app=app, current=current, total=total
             )
