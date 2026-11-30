@@ -2,15 +2,77 @@
 <root>
   <str key="synchronization_between_computers_title"># Synchronisierung zwischen Computern im Netzwerk</str>
   <str key="synchronization_intro">Neben dem Speichern und Importieren der Konfiguration können Sie mit Save Desktop diese auch zwischen Computern in Ihrem Netzwerk über einen freigegebenen Cloud-Ordner oder einen freigegebenen Syncthing-Ordner synchronisieren.</str>
-  <str key="set_up_first_pc"/>
-  <str key="set_up_second_pc"/>
-  <str key="bidirectional_sync"/>
-  <str key="synchronization_files"/>
+  <str key="set_up_first_pc">## Einrichtung auf dem ersten Computer
+1. Öffnen Sie die Seite **Sync** in der App „Save Desktop“.
+2. Klicken Sie auf **„Synchronisierungsdatei einrichten“**.
+3. Es erscheint ein Schnell-Einrichtungsassistent:
+   * Wenn Sie GNOME, Cinnamon, Budgie oder eine ältere COSMIC-Version verwenden, wird die Methode **GNOME Online Accounts** verwendet.
+   * Bei KDE Plasma oder anderen Desktops wird auf **Rclone** umgeschaltet (Sie müssen lediglich einen Befehl kopieren und in das Terminal einfügen).
+   * Alternativ können Sie **Syncthing** verwenden, indem Sie auf **„Stattdessen den Syncthing-Ordner verwenden“** klicken und einen zu synchronisierenden Ordner auswählen.
+4. Nach Abschluss des Assistenten öffnet sich das Dialogfeld **„Synchronisierungsdatei einrichten“**:
+   * Im ausgewählten Ordner wird eine **Datei zur regelmäßigen Speicherung** (Ihr Desktop-Konfigurationsarchiv) erstellt.
+   * Optional können Sie das Intervall oder den Dateinamen über die Schaltfläche **„Ändern“** anpassen.
+5. Klicken Sie auf **„Übernehmen“**:
+   * Im selben Ordner wird eine zweite Datei namens `SaveDesktop.json` erstellt. Sie enthält den Namen der Synchronisierungsdatei und das Speicherintervall.
+   * Sie werden aufgefordert, sich aus Ihrer Sitzung **abzumelden**, damit die Synchronisierung vollständig aktiviert werden kann.</str>
+  <str key="set_up_second_pc">## Verbindung auf einem anderen Computer herstellen
+1. Rufen Sie auf dem anderen Computer erneut die Seite **„Sync“** auf.
+2. Klicken Sie auf **„Mit dem Cloud-Speicher verbinden“**.
+3. Es erscheint derselbe Assistent – wählen Sie Ihren synchronisierten Ordner über GNOME OA, Rclone oder Syncthing aus.
+4. Nach Abschluss des Assistenten:
+   * Das Dialogfeld **„Mit dem Cloud-Speicher verbinden“** wird geöffnet.
+   * Wählen Sie das **Synchronisierungsintervall** aus und aktivieren oder deaktivieren Sie die **bidirektionale Synchronisierung**.
+5. Klicken Sie auf **„Übernehmen“**:
+   * Sie werden aufgefordert, sich **abzumelden**, oder (bei manueller Synchronisierung) darüber informiert, dass Sie die Synchronisierung über das Kopfmenü der App durchführen können.
+   * Nach der erneuten Anmeldung verbindet sich Save Desktop mit dem freigegebenen Ordner und synchronisiert Ihre Konfiguration automatisch, wobei zu Beginn und am Ende eine Benachrichtigung angezeigt wird.
+</str>
+  <str key="bidirectional_sync">### Bidirektionale Synchronisierung
+Wenn die **bidirektionale Synchronisierung** auf beiden Computern aktiviert ist:
+* werden die Synchronisierungseinstellungen (wie z. B. das Intervall und der Dateiname) von einem Rechner auf den anderen übertragen,
+* wodurch Ihre Systeme synchron bleiben, ohne dass Sie jeden einzelnen manuell konfigurieren müssen.</str>
+  <str key="synchronization_files">## Bei der Synchronisierung verwendete Dateien
+* **Datei für die regelmäßige Speicherung** – ein `.sd.zip`-Archiv Ihrer Desktop-Konfiguration, das regelmäßig aktualisiert wird.
+* **SaveDesktop.json** – eine kleine Hilfsdatei, in der der Dateiname des Archivs und das Speicherintervall gespeichert sind; sie wird bei der Einrichtung der Synchronisierung verwendet.</str>
   <str key="flatpak_wiki_title"># Flatpak-Apps speichern, importieren und synchronisieren</str>
   <str key="flatpak_wiki_intro">Save Desktop ermöglicht es Ihnen, Flatpak-Anwendungen zusammen mit ihren Benutzerdaten sowie Symbolen, Designs, Einstellungen und Erweiterungen zu speichern, zu importieren und zu synchronisieren.</str>
-  <str key="flatpak_wiki_dest"/>
-  <str key="flatpak_wiki_options"/>
-  <str key="flatpak_wiki_import_process"/>
-  <str key="flatpak_wiki_sync_mode"/>
-  <str key="flatpak_wiki_note"/>
+  <str key="flatpak_wiki_dest">## Wo finde ich das?
+
+Die Optionen für Flatpak befinden sich im Dialogfeld **Konfigurationselemente auswählen**.
+Sie können es über das Kopfmenü (drei Punkte in der Titelleiste des Fensters) öffnen.</str>
+  <str key="flatpak_wiki_options">## Verfügbare Optionen
+
+### Liste der installierten Flatpak-Apps
+
+Speichert und stellt die Liste der installierten Flatpak-Anwendungen wieder her.
+
+### Benutzerdaten installierter Flatpak-Anwendungen
+
+Ermöglicht es Ihnen, Benutzerdaten ausgewählter Flatpak-Anwendungen einzubeziehen.
+Klicken Sie auf die Schaltfläche **„&gt;“**, um auszuwählen, für welche Anwendungen Daten gespeichert werden sollen.
+
+### Installierte Flatpak-Anwendungen und Daten beibehalten (standardmäßig aktiviert)
+
+Wenn diese Option aktiviert ist, **entfernt „Desktop speichern“ KEINE Flatpak-Anwendungen oder deren Daten, die nicht im Archiv enthalten sind**.
+
+Wenn diese Option deaktiviert ist, entfernt „Save Desktop“ **alle installierten Flatpak-Apps, die nicht im importierten Archiv aufgeführt sind – einschließlich ihrer Benutzerdaten**.
+
+⚠️ **Warnung:**
+Deaktivieren Sie diese Option nur, wenn Sie bewusst möchten, dass Ihr System exakt mit dem importierten Archiv übereinstimmt. Entfernte Anwendungen und ihre Daten **können nicht wiederhergestellt werden**.</str>
+  <str key="flatpak_wiki_import_process">## Wie funktioniert der Import?
+
+Nachdem Sie ein Archiv oder einen Ordner ausgewählt haben, werden Sie gefragt, welche Konfigurationselemente importiert werden sollen.
+Klicken Sie auf **Übernehmen**, um den Importvorgang zu starten.
+
+Importreihenfolge:
+
+1. Desktop-Konfiguration (Symbole, Designs, Schriftarten, Erweiterungen, Einstellungen usw.)
+2. Flatpak-Anwendungen und deren Benutzerdaten (nach der nächsten Anmeldung)
+
+Die Installation und Deinstallation von Flatpak-Anwendungen beginnt **nach der erneuten Anmeldung am System**.</str>
+  <str key="flatpak_wiki_sync_mode">### Synchronisationsmodus
+
+Im Synchronisationsmodus werden Flatpak-Anwendungen **unmittelbar nach Abschluss der Synchronisation** verarbeitet (kein erneutes Anmelden erforderlich).</str>
+  <str key="flatpak_wiki_note">## Wichtiger Hinweis
+
+Wenn die Option **„Installierte Flatpak-Anwendungen und Daten beibehalten“** deaktiviert ist und Sie Flatpak-Anwendungen installiert haben, die nicht im importierten Archiv enthalten sind, werden diese **zusammen mit ihren Benutzerdaten dauerhaft entfernt**.</str>
 </root>
