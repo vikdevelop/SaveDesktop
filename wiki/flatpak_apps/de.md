@@ -2,49 +2,49 @@
 
 Save Desktop ermöglicht es Ihnen, Flatpak-Anwendungen zusammen mit ihren Benutzerdaten sowie Symbolen, Designs, Einstellungen und Erweiterungen zu speichern, zu importieren und zu synchronisieren.
 
-## Where can I find this?
+## Wo finde ich das?
 
-Flatpak-related options are located in the **Select configuration items** dialog.
-You can open it from the header menu (three dots in the window title bar).
+Die Optionen für Flatpak befinden sich im Dialogfeld **Konfigurationselemente auswählen**.
+Sie können es über das Kopfmenü (drei Punkte in der Titelleiste des Fensters) öffnen.
 
-## Available options
+## Verfügbare Optionen
 
-### List of installed Flatpak apps
+### Liste der installierten Flatpak-Apps
 
-Saves and restores the list of installed Flatpak applications.
+Speichert und stellt die Liste der installierten Flatpak-Anwendungen wieder her.
 
-### User data of installed Flatpak apps
+### Benutzerdaten installierter Flatpak-Anwendungen
 
-Allows you to include user data of selected Flatpak applications.
-Click the **">"** button to choose which apps should have their data saved.
+Ermöglicht es Ihnen, Benutzerdaten ausgewählter Flatpak-Anwendungen einzubeziehen.
+Klicken Sie auf die Schaltfläche **„>“**, um auszuwählen, für welche Anwendungen Daten gespeichert werden sollen.
 
-### Keep installed Flatpak apps and data (enabled by default)
+### Installierte Flatpak-Anwendungen und Daten beibehalten (standardmäßig aktiviert)
 
-When enabled, Save Desktop **will NOT remove Flatpak applications or their data that are not present in the archive**.
+Wenn diese Option aktiviert ist, **entfernt „Desktop speichern“ KEINE Flatpak-Anwendungen oder deren Daten, die nicht im Archiv enthalten sind**.
 
-When disabled, Save Desktop will **remove any installed Flatpak apps that are not listed in the imported archive — including their user data**.
+Wenn diese Option deaktiviert ist, entfernt „Save Desktop“ **alle installierten Flatpak-Apps, die nicht im importierten Archiv aufgeführt sind – einschließlich ihrer Benutzerdaten**.
 
-⚠️ **Warning:**
-Disable this option only if you intentionally want your system to exactly match the imported archive. Removed applications and their data **cannot be recovered**.
+⚠️ **Warnung:**
+Deaktivieren Sie diese Option nur, wenn Sie bewusst möchten, dass Ihr System exakt mit dem importierten Archiv übereinstimmt. Entfernte Anwendungen und ihre Daten **können nicht wiederhergestellt werden**.
 
-## How does importing work?
+## Wie funktioniert der Import?
 
-After selecting an archive or folder, you will be asked which configuration items should be imported.
-Click **Apply** to start the import process.
+Nachdem Sie ein Archiv oder einen Ordner ausgewählt haben, werden Sie gefragt, welche Konfigurationselemente importiert werden sollen.
+Klicken Sie auf **Übernehmen**, um den Importvorgang zu starten.
 
-Import order:
+Importreihenfolge:
 
-1. Desktop configuration (icons, themes, fonts, extensions, settings, etc.)
-2. Flatpak applications and their user data (after next login)
+1. Desktop-Konfiguration (Symbole, Designs, Schriftarten, Erweiterungen, Einstellungen usw.)
+2. Flatpak-Anwendungen und deren Benutzerdaten (nach der nächsten Anmeldung)
 
-Flatpak installation and removal start **after you log back into the system**.
+Die Installation und Deinstallation von Flatpak-Anwendungen beginnt **nach der erneuten Anmeldung am System**.
 
-### Synchronization mode
+### Synchronisationsmodus
 
-In synchronization mode, Flatpak applications are processed **immediately after synchronization finishes** (no relog required).
+Im Synchronisationsmodus werden Flatpak-Anwendungen **unmittelbar nach Abschluss der Synchronisation** verarbeitet (kein erneutes Anmelden erforderlich).
 
-## Important note
+## Wichtiger Hinweis
 
-If **Keep installed Flatpak apps and data** is disabled and you have Flatpak applications installed that are not included in the imported archive, they will be **permanently removed together with their user data**.
+Wenn die Option **„Installierte Flatpak-Anwendungen und Daten beibehalten“** deaktiviert ist und Sie Flatpak-Anwendungen installiert haben, die nicht im importierten Archiv enthalten sind, werden diese **zusammen mit ihren Benutzerdaten dauerhaft entfernt**.
 
 {% include footer.html %}

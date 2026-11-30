@@ -2,38 +2,38 @@
 
 Neben dem Speichern und Importieren der Konfiguration können Sie mit Save Desktop diese auch zwischen Computern in Ihrem Netzwerk über einen freigegebenen Cloud-Ordner oder einen freigegebenen Syncthing-Ordner synchronisieren.
 
-## Setting Up on the First Computer
-1. Open the **Sync** page in the Save Desktop app.
-2. Click **“Set up the sync file.”**
-3. A quick setup wizard will appear:
-   * If you're using GNOME, Cinnamon, Budgie, or older COSMIC, the **GNOME Online Accounts** method is used.
-   * For KDE Plasma or other desktops, it switches to **Rclone** (you’ll just need to copy a command and paste it into the terminal).
-   * Alternatively, you can use **Syncthing** by clicking **“Use Syncthing’s folder instead”** and selecting a synced folder.
-4. After finishing the wizard, the **“Set up the sync file”** dialog will open:
-   * A **periodic saving file** (your desktop config archive) will start generating inside the selected folder.
-   * You can optionally change the interval or filename using the **“Change”** button.
-5. Click **“Apply”**:
-   * A second file, `SaveDesktop.json`, is created in the same folder. It contains the sync file name and saving interval.
-   * You will be prompted to **log out** of your session so synchronization can fully activate.
+## Einrichtung auf dem ersten Computer
+1. Öffnen Sie die Seite **Sync** in der App „Save Desktop“.
+2. Klicken Sie auf **„Synchronisierungsdatei einrichten“**.
+3. Es erscheint ein Schnell-Einrichtungsassistent:
+   * Wenn Sie GNOME, Cinnamon, Budgie oder eine ältere COSMIC-Version verwenden, wird die Methode **GNOME Online Accounts** verwendet.
+   * Bei KDE Plasma oder anderen Desktops wird auf **Rclone** umgeschaltet (Sie müssen lediglich einen Befehl kopieren und in das Terminal einfügen).
+   * Alternativ können Sie **Syncthing** verwenden, indem Sie auf **„Stattdessen den Syncthing-Ordner verwenden“** klicken und einen zu synchronisierenden Ordner auswählen.
+4. Nach Abschluss des Assistenten öffnet sich das Dialogfeld **„Synchronisierungsdatei einrichten“**:
+   * Im ausgewählten Ordner wird eine **Datei zur regelmäßigen Speicherung** (Ihr Desktop-Konfigurationsarchiv) erstellt.
+   * Optional können Sie das Intervall oder den Dateinamen über die Schaltfläche **„Ändern“** anpassen.
+5. Klicken Sie auf **„Übernehmen“**:
+   * Im selben Ordner wird eine zweite Datei namens `SaveDesktop.json` erstellt. Sie enthält den Namen der Synchronisierungsdatei und das Speicherintervall.
+   * Sie werden aufgefordert, sich aus Ihrer Sitzung **abzumelden**, damit die Synchronisierung vollständig aktiviert werden kann.
 
-## Connecting on Another Computer
-1. On the other computer, go to the **Sync** page again.
-2. Click **“Connect to the cloud storage.”**
-3. The same wizard will appear – choose your synced folder via GNOME OA, Rclone, or Syncthing.
-4. After the wizard:
-   * The **“Connect to the cloud storage”** dialog opens.
-   * Select the **sync interval** and enable or disable **Bidirectional synchronization**.
-5. Click **“Apply”**:
-   * You will be prompted to **log out**, or (if using manual sync) informed that you can sync from the app’s header menu.
-   * After logging back in, Save Desktop connects to the shared folder and syncs your configuration automatically, with a notification at the start and end.
+## Verbindung auf einem anderen Computer herstellen
+1. Rufen Sie auf dem anderen Computer erneut die Seite **„Sync“** auf.
+2. Klicken Sie auf **„Mit dem Cloud-Speicher verbinden“**.
+3. Es erscheint derselbe Assistent – wählen Sie Ihren synchronisierten Ordner über GNOME OA, Rclone oder Syncthing aus.
+4. Nach Abschluss des Assistenten:
+   * Das Dialogfeld **„Mit dem Cloud-Speicher verbinden“** wird geöffnet.
+   * Wählen Sie das **Synchronisierungsintervall** aus und aktivieren oder deaktivieren Sie die **bidirektionale Synchronisierung**.
+5. Klicken Sie auf **„Übernehmen“**:
+   * Sie werden aufgefordert, sich **abzumelden**, oder (bei manueller Synchronisierung) darüber informiert, dass Sie die Synchronisierung über das Kopfmenü der App durchführen können.
+   * Nach der erneuten Anmeldung verbindet sich Save Desktop mit dem freigegebenen Ordner und synchronisiert Ihre Konfiguration automatisch, wobei zu Beginn und am Ende eine Benachrichtigung angezeigt wird.
 
-### Bidirectional Synchronization
-If **Bidirectional synchronization** is enabled on both computers:
-* Save Desktop copies sync settings (such as interval and filename) from one machine to the other,
-* This keeps your systems in sync without needing to configure each one manually.
+### Bidirektionale Synchronisierung
+Wenn die **bidirektionale Synchronisierung** auf beiden Computern aktiviert ist:
+* werden die Synchronisierungseinstellungen (wie z. B. das Intervall und der Dateiname) von einem Rechner auf den anderen übertragen,
+* wodurch Ihre Systeme synchron bleiben, ohne dass Sie jeden einzelnen manuell konfigurieren müssen.
 
-## Files Used in Synchronization
-* **Periodic saving file** – a `.sd.zip` archive of your desktop configuration, updated regularly.
-* **SaveDesktop.json** – a small helper file that stores the archive’s filename and saving interval, used during sync setup.
+## Bei der Synchronisierung verwendete Dateien
+* **Datei für die regelmäßige Speicherung** – ein `.sd.zip`-Archiv Ihrer Desktop-Konfiguration, das regelmäßig aktualisiert wird.
+* **SaveDesktop.json** – eine kleine Hilfsdatei, in der der Dateiname des Archivs und das Speicherintervall gespeichert sind; sie wird bei der Einrichtung der Synchronisierung verwendet.
 
 {% include footer.html %}
