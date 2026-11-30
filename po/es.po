@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: savedesktop\n"
 "POT-Creation-Date: 2025-09-03 19:10\n"
-"PO-Revision-Date: 2026-11-20 11:30+0000\n"
+"PO-Revision-Date: 2026-11-30 14:51+0000\n"
 "Last-Translator: fserrador <fserrador@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/vikdevelop/"
 "savedesktop/es/>\n"
@@ -23,16 +23,20 @@ msgid "Save the current configuration"
 msgstr "Guardar la configuración actual"
 
 msgid "Set the file name"
-msgstr "Establecer el nombre del archivo"
+msgstr "Establece el nombre del archivo"
 
 msgid "Reset app settings"
-msgstr ""
+msgstr "Restablecer ajustes de apl"
 
 msgid ""
 "You will lose all of the app's preferences and settings (e.g. periodic "
 "saving or synchronization settings). Your existing archives, whether stored "
 "in the cloud or locally, will remain unaffected."
 msgstr ""
+"Perderás todas las preferencias y configuraciones de la aplicación (por "
+"ejemplo, la configuración de guardado periódico o sincronización). Tus "
+"archivos existentes, ya sean almacenados en la nube o localmente, "
+"permanecerán intactos."
 
 msgid "Select configuration items"
 msgstr "Selecciona los artículos de configuración"
@@ -61,7 +65,7 @@ msgid "Extensions"
 msgstr "Extensiones"
 
 msgid "System settings"
-msgstr ""
+msgstr "Ajustes del sistema"
 
 msgid "Desktop"
 msgstr "Escritorio"
@@ -70,20 +74,22 @@ msgid "File manager bookmarks"
 msgstr "Marcadores del gestor de archivos"
 
 msgid "Custom folders and files"
-msgstr ""
+msgstr "Carpetas y archivos personalizados"
 
 msgid ""
 "Select custom folders and files to include in the configuration archive."
 msgstr ""
+"Seleccione carpetas y archivos personales a incluir en el archivador de "
+"configuración."
 
 msgid "Add folder"
 msgstr "Añadir carpeta"
 
 msgid "Add file"
-msgstr ""
+msgstr "Agregar archivo"
 
 msgid "Remove"
-msgstr "Quitar"
+msgstr "Retirar"
 
 msgid ""
 "<i>Since you are using Flatpak, pay attention to the path format. <b>If the "
@@ -91,7 +97,7 @@ msgid ""
 "access to the folder you want to select.</i>"
 msgstr ""
 "<i>Ya que estás usando Flatpak, presta atención al formato de la ruta. <b>Si "
-"la ruta seleccionada comienza con /run/user</b>, será necesario conceder "
+"la ruta seleccionada comienza con /run/user/</b>, será necesario conceder "
 "acceso a la carpeta que quieres seleccionar.</i>"
 
 msgid "Flatpak apps"
@@ -133,7 +139,7 @@ msgid "✔ Copied Flatpak's user data"
 msgstr "✔ Datos copiados del usuario de Flatpak"
 
 msgid "Cleaning up orphaned user data..."
-msgstr "Purgado de datos de usuario huérfanos…"
+msgstr "Purgado de datos huérfanos del usuario…"
 
 msgid "All useless apps and orphaned data have been removed"
 msgstr ""
@@ -194,7 +200,7 @@ msgid "Choose custom folder for periodic saving"
 msgstr "Elija una carpeta personalizada para el almacenamiento periódico"
 
 msgid "Choose another folder"
-msgstr "Elegir otra carpeta"
+msgstr "Elija otra carpeta"
 
 msgid "File name format"
 msgstr "Formato del nombre del archivo"
@@ -303,13 +309,13 @@ msgstr ""
 "escritorio, o volver a la página anterior.\n"
 
 msgid "Open the folder"
-msgstr "Abrir la carpeta"
+msgstr "Abre la carpeta"
 
 msgid "Import"
 msgstr "Importar"
 
 msgid "Import saved configuration"
-msgstr "Importa la configuración guardada"
+msgstr "Importar configuración guardada"
 
 msgid "Import from file"
 msgstr "Importar desde archivo"
@@ -321,10 +327,10 @@ msgid "Cancel"
 msgstr "Cancelar"
 
 msgid "Save Desktop Archive"
-msgstr ""
+msgstr "Guardar Archivador de Escritorio"
 
 msgid "This archive format is not supported."
-msgstr ""
+msgstr "Este formato del archivador no está admitido."
 
 # Translation key: importing_config_status
 msgid ""
@@ -374,8 +380,8 @@ msgid ""
 "Sync your desktop environment configuration with other computers in the "
 "network."
 msgstr ""
-"Sincronizar la configuración de tu entorno de escritorio con otros "
-"ordenadores en la red."
+"Sincroniza tu configuración del entorno de escritorio con otros equipos en "
+"la red."
 
 msgid "Initial synchronization setup"
 msgstr "Configuración de sincronización inicial"
@@ -384,7 +390,7 @@ msgid "1. Open the system settings"
 msgstr "1. Abrir los ajustes del sistema"
 
 msgid "2. Go to the Online Accounts section"
-msgstr "2. Ir a la sección Cuentas en línea"
+msgstr "2. Ir a la sección Cuentas Conectadas"
 
 # Translation key: gnome_oa_section_desc
 msgid ""
@@ -406,7 +412,7 @@ msgid ""
 msgstr ""
 "La carpeta de la unidad en la nube creada se puede encontrar en el panel "
 "lateral del cuadro de diálogo del selector de archivos, con este formato: "
-"username@service.com."
+"id­usuario@servicio.com."
 
 # Translation key: rclone_intro_desc
 msgid ""
@@ -416,8 +422,8 @@ msgid ""
 msgstr ""
 "Para que la sincronización funcione correctamente, debe tener la carpeta "
 "sincronizada con su servicio en la nube mediante Rclone.\n"
-"<b>Comience seleccionando el servicio de almacenamiento en la nube que "
-"utiliza.</b>"
+"<b>Comience seleccionando el servicio de almacenaje en la nube que utiliza.</"
+"b>"
 
 # Translation key: rclone_copy_cmd
 msgid ""
@@ -451,7 +457,7 @@ msgid ""
 "You've now created the cloud drive folder! Click on the Next button to "
 "complete the setup."
 msgstr ""
-"¡Ya has creado la carpeta de la unidad en la nube! Haz clic en el botón "
+"¡Ya has creado la carpeta de la unidad en la nube! Pulsa en el botón "
 "Siguiente para completar la configuración."
 
 msgid "Select"
@@ -473,7 +479,7 @@ msgid "Create"
 msgstr "Crear"
 
 msgid "Please wait …"
-msgstr "Espera, por favor…"
+msgstr "Espera, por favor …"
 
 msgid "Change"
 msgstr "Cambiar"
@@ -495,7 +501,7 @@ msgstr ""
 "archivo de guardado periódico."
 
 msgid "Select the cloud drive folder"
-msgstr "Seleccione la carpeta de la unidad de la nube"
+msgstr "Seleccione la carpeta de la unidad en la nube"
 
 msgid "You didn't select the cloud drive folder!"
 msgstr "¡No has seleccionado la carpeta de la unidad en la nube!"
@@ -522,7 +528,7 @@ msgid "Open the application wiki"
 msgstr "Abrir la wiki de la aplicación"
 
 msgid "Quit"
-msgstr "Dejar"
+msgstr "Salir"
 
 msgid "About app"
 msgstr "Acerca de la aplicación"
@@ -536,7 +542,7 @@ msgstr ""
 "Por favor, utilice uno de estos entornos: {}."
 
 msgid "Save your desktop configuration"
-msgstr "Guardar la configuración del escritorio"
+msgstr "Guarda tu configuración del escritorio"
 
 msgid ""
 "Save Desktop helps you back up, restore, and synchronize your entire desktop "
@@ -556,7 +562,7 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr ""
-"Javier Serrador <fserrador@gmail.com>, 2026\n"
+"Fco. Javier Serrador <fserrador@gmail.com>, 2026\n"
 "gallegonovato <fran-carro@hotmail.es>"
 
 #~ msgid "Custom folders"
