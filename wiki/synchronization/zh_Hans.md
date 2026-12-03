@@ -2,38 +2,38 @@
 
 除了保存和导入配置外，Save Desktop还允许您使用共享云文件夹或共享Syncthing文件夹在网络上的计算机之间同步配置。
 
-## Setting Up on the First Computer
-1. Open the **Sync** page in the Save Desktop app.
-2. Click **“Set up the sync file.”**
-3. A quick setup wizard will appear:
-   * If you're using GNOME, Cinnamon, Budgie, or older COSMIC, the **GNOME Online Accounts** method is used.
-   * For KDE Plasma or other desktops, it switches to **Rclone** (you’ll just need to copy a command and paste it into the terminal).
-   * Alternatively, you can use **Syncthing** by clicking **“Use Syncthing’s folder instead”** and selecting a synced folder.
-4. After finishing the wizard, the **“Set up the sync file”** dialog will open:
-   * A **periodic saving file** (your desktop config archive) will start generating inside the selected folder.
-   * You can optionally change the interval or filename using the **“Change”** button.
-5. Click **“Apply”**:
-   * A second file, `SaveDesktop.json`, is created in the same folder. It contains the sync file name and saving interval.
-   * You will be prompted to **log out** of your session so synchronization can fully activate.
+## 首次使用时的设置
+1. 在 Save Desktop 应用中打开**同步**页面。
+2. 点击**“设置同步文件。”**
+3. 将出现快速设置向导：
+   * 如果您使用 GNOME、Cinnamon、Budgie 或较旧的 COSMIC，将采用 **GNOME 在线账户**方式。
+   * 对于 KDE Plasma 或其他桌面环境，会切换到 **Rclone**（您只需复制一条命令并粘贴到终端中）。
+   * 或者，您可以点击**“改用 Syncthing 的文件夹”**并选择同步文件夹，以使用 **Syncthing**。
+4. 完成向导后，将打开**“设置同步文件”**对话框：
+   * **定期保存文件**（您的桌面配置归档）将开始在所选文件夹中生成。
+   * 您可以选择使用**“更改”**按钮修改间隔或文件名。
+5. 点击**“应用”**：
+   * 同一文件夹中会创建另一个文件 `SaveDesktop.json`，其中包含同步文件名和保存间隔。
+   * 系统将提示您**退出**会话，以便同步完全生效。
 
-## Connecting on Another Computer
-1. On the other computer, go to the **Sync** page again.
-2. Click **“Connect to the cloud storage.”**
-3. The same wizard will appear – choose your synced folder via GNOME OA, Rclone, or Syncthing.
-4. After the wizard:
-   * The **“Connect to the cloud storage”** dialog opens.
-   * Select the **sync interval** and enable or disable **Bidirectional synchronization**.
-5. Click **“Apply”**:
-   * You will be prompted to **log out**, or (if using manual sync) informed that you can sync from the app’s header menu.
-   * After logging back in, Save Desktop connects to the shared folder and syncs your configuration automatically, with a notification at the start and end.
+## 在另一台计算机上连接
+1. 在另一台计算机上，再次打开**同步**页面。
+2. 点击**“连接到云存储。”**
+3. 将出现相同的向导——通过 GNOME OA、Rclone 或 Syncthing 选择您的同步文件夹。
+4. 完成向导后：
+   * 将打开**“连接到云存储”**对话框。
+   * 选择**同步间隔**，并启用或禁用**双向同步**。
+5. 点击**“应用”**：
+   * 系统将提示您**退出登录**，或者（如果使用手动同步）告知您可以从应用的顶部菜单进行同步。
+   * 重新登录后，Save Desktop 会连接到共享文件夹并自动同步您的配置，并在开始和结束时发出通知。
 
-### Bidirectional Synchronization
-If **Bidirectional synchronization** is enabled on both computers:
-* Save Desktop copies sync settings (such as interval and filename) from one machine to the other,
-* This keeps your systems in sync without needing to configure each one manually.
+### 双向同步
+如果在两台计算机上都启用了**双向同步**：
+* Save Desktop 会将同步设置（例如间隔和文件名）从一台机器复制到另一台，
+* 这样您的系统无需手动逐一配置即可保持同步。
 
-## Files Used in Synchronization
-* **Periodic saving file** – a `.sd.zip` archive of your desktop configuration, updated regularly.
-* **SaveDesktop.json** – a small helper file that stores the archive’s filename and saving interval, used during sync setup.
+## 同步使用的文件
+* **定期保存文件** —— 桌面配置的 `.sd.zip` 归档，会定期更新。
+* **SaveDesktop.json** —— 一个小型辅助文件，用于存储归档文件名和保存间隔，在同步设置时使用。
 
 {% include footer.html %}

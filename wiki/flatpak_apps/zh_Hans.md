@@ -1,50 +1,50 @@
-# Saving, importing, and syncing Flatpak apps
+# 保存、导入和同步 Flatpak 应用
 
-Save Desktop allows you to save, import, and sync Flatpak applications together with their user data, in addition to icons, themes, settings, and extensions.
+Save Desktop 除了支持图标、主题、设置和扩展外，还允许您将 Flatpak 应用及其用户数据一并保存、导入和同步。
 
-## Where can I find this?
+## 在哪里可以找到它？
 
-Flatpak-related options are located in the **Select configuration items** dialog.
-You can open it from the header menu (three dots in the window title bar).
+Flatpak 相关选项位于**选择配置项**对话框中。
+您可以从顶部菜单（窗口标题栏中的三个点）打开它。
 
-## Available options
+## 可用选项
 
-### List of installed Flatpak apps
+### 已安装 Flatpak 应用列表
 
-Saves and restores the list of installed Flatpak applications.
+保存并恢复已安装的 Flatpak 应用列表。
 
-### User data of installed Flatpak apps
+### 已安装 Flatpak 应用的用户数据
 
-Allows you to include user data of selected Flatpak applications.
-Click the **">"** button to choose which apps should have their data saved.
+允许您包含所选 Flatpak 应用的用户数据。
+点击 **">"** 按钮选择哪些应用应保存其数据。
 
-### Keep installed Flatpak apps and data (enabled by default)
+### 保留已安装的 Flatpak 应用和数据（默认启用）
 
-When enabled, Save Desktop **will NOT remove Flatpak applications or their data that are not present in the archive**.
+启用后，Save Desktop **不会删除归档中不存在的 Flatpak 应用或其数据**。
 
-When disabled, Save Desktop will **remove any installed Flatpak apps that are not listed in the imported archive — including their user data**.
+禁用后，Save Desktop 将**删除导入归档中未列出的所有已安装 Flatpak 应用——包括其用户数据**。
 
-⚠️ **Warning:**
-Disable this option only if you intentionally want your system to exactly match the imported archive. Removed applications and their data **cannot be recovered**.
+⚠️ **警告：**
+仅当您确实希望系统与被导入的归档完全一致时，才禁用此选项。被删除的应用及其数据**无法恢复**。
 
-## How does importing work?
+## 导入是如何工作的？
 
-After selecting an archive or folder, you will be asked which configuration items should be imported.
-Click **Apply** to start the import process.
+选择归档或文件夹后，系统会询问您要导入哪些配置项。
+点击**应用**开始导入过程。
 
-Import order:
+导入顺序：
 
-1. Desktop configuration (icons, themes, fonts, extensions, settings, etc.)
-2. Flatpak applications and their user data (after next login)
+1. 桌面配置（图标、主题、字体、扩展、设置等）
+2. Flatpak 应用及其用户数据（下次登录后）
 
-Flatpak installation and removal start **after you log back into the system**.
+Flatpak 的安装和移除将在**您重新登录系统后**开始。
 
-### Synchronization mode
+### 同步模式
 
-In synchronization mode, Flatpak applications are processed **immediately after synchronization finishes** (no relog required).
+在同步模式下，Flatpak 应用会在**同步完成后立即**处理（无需重新登录）。
 
-## Important note
+## 重要提示
 
-If **Keep installed Flatpak apps and data** is disabled and you have Flatpak applications installed that are not included in the imported archive, they will be **permanently removed together with their user data**.
+如果**保留已安装的 Flatpak 应用和数据**被禁用，并且您安装了未包含在导入归档中的 Flatpak 应用，这些应用将**连同其用户数据一起被永久删除**。
 
 {% include footer.html %}
