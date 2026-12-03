@@ -2,4 +2,77 @@
 <root>
   <str key="synchronization_between_computers_title"># 通过网络在不同计算机中同步</str>
   <str key="synchronization_intro">除了保存和导入配置外，Save Desktop还允许您使用共享云文件夹或共享Syncthing文件夹在网络上的计算机之间同步配置。</str>
+  <str key="set_up_first_pc">## 首次使用时的设置
+1. 在 Save Desktop 应用中打开**同步**页面。
+2. 点击**“设置同步文件。”**
+3. 将出现快速设置向导：
+   * 如果您使用 GNOME、Cinnamon、Budgie 或较旧的 COSMIC，将采用 **GNOME 在线账户**方式。
+   * 对于 KDE Plasma 或其他桌面环境，会切换到 **Rclone**（您只需复制一条命令并粘贴到终端中）。
+   * 或者，您可以点击**“改用 Syncthing 的文件夹”**并选择同步文件夹，以使用 **Syncthing**。
+4. 完成向导后，将打开**“设置同步文件”**对话框：
+   * **定期保存文件**（您的桌面配置归档）将开始在所选文件夹中生成。
+   * 您可以选择使用**“更改”**按钮修改间隔或文件名。
+5. 点击**“应用”**：
+   * 同一文件夹中会创建另一个文件 `SaveDesktop.json`，其中包含同步文件名和保存间隔。
+   * 系统将提示您**退出**会话，以便同步完全生效。</str>
+  <str key="set_up_second_pc">## 在另一台计算机上连接
+1. 在另一台计算机上，再次打开**同步**页面。
+2. 点击**“连接到云存储。”**
+3. 将出现相同的向导——通过 GNOME OA、Rclone 或 Syncthing 选择您的同步文件夹。
+4. 完成向导后：
+   * 将打开**“连接到云存储”**对话框。
+   * 选择**同步间隔**，并启用或禁用**双向同步**。
+5. 点击**“应用”**：
+   * 系统将提示您**退出登录**，或者（如果使用手动同步）告知您可以从应用的顶部菜单进行同步。
+   * 重新登录后，Save Desktop 会连接到共享文件夹并自动同步您的配置，并在开始和结束时发出通知。
+</str>
+  <str key="bidirectional_sync">### 双向同步
+如果在两台计算机上都启用了**双向同步**：
+* Save Desktop 会将同步设置（例如间隔和文件名）从一台机器复制到另一台，
+* 这样您的系统无需手动逐一配置即可保持同步。</str>
+  <str key="synchronization_files">## 同步使用的文件
+* **定期保存文件** —— 桌面配置的 `.sd.zip` 归档，会定期更新。
+* **SaveDesktop.json** —— 一个小型辅助文件，用于存储归档文件名和保存间隔，在同步设置时使用。</str>
+  <str key="flatpak_wiki_title"># 保存、导入和同步 Flatpak 应用</str>
+  <str key="flatpak_wiki_intro">Save Desktop 除了支持图标、主题、设置和扩展外，还允许您将 Flatpak 应用及其用户数据一并保存、导入和同步。</str>
+  <str key="flatpak_wiki_dest">## 在哪里可以找到它？
+
+Flatpak 相关选项位于**选择配置项**对话框中。
+您可以从顶部菜单（窗口标题栏中的三个点）打开它。</str>
+  <str key="flatpak_wiki_options">## 可用选项
+
+### 已安装 Flatpak 应用列表
+
+保存并恢复已安装的 Flatpak 应用列表。
+
+### 已安装 Flatpak 应用的用户数据
+
+允许您包含所选 Flatpak 应用的用户数据。
+点击 **"&gt;"** 按钮选择哪些应用应保存其数据。
+
+### 保留已安装的 Flatpak 应用和数据（默认启用）
+
+启用后，Save Desktop **不会删除归档中不存在的 Flatpak 应用或其数据**。
+
+禁用后，Save Desktop 将**删除导入归档中未列出的所有已安装 Flatpak 应用——包括其用户数据**。
+
+⚠️ **警告：**
+仅当您确实希望系统与被导入的归档完全一致时，才禁用此选项。被删除的应用及其数据**无法恢复**。</str>
+  <str key="flatpak_wiki_import_process">## 导入是如何工作的？
+
+选择归档或文件夹后，系统会询问您要导入哪些配置项。
+点击**应用**开始导入过程。
+
+导入顺序：
+
+1. 桌面配置（图标、主题、字体、扩展、设置等）
+2. Flatpak 应用及其用户数据（下次登录后）
+
+Flatpak 的安装和移除将在**您重新登录系统后**开始。</str>
+  <str key="flatpak_wiki_sync_mode">### 同步模式
+
+在同步模式下，Flatpak 应用会在**同步完成后立即**处理（无需重新登录）。</str>
+  <str key="flatpak_wiki_note">## 重要提示
+
+如果**保留已安装的 Flatpak 应用和数据**被禁用，并且您安装了未包含在导入归档中的 Flatpak 应用，这些应用将**连同其用户数据一起被永久删除**。</str>
 </root>
