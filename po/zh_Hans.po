@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: savedesktop\n"
 "POT-Creation-Date: 2025-09-03 19:10\n"
-"PO-Revision-Date: 2025-11-08 23:10+0000\n"
-"Last-Translator: carrothu <hrxcn@126.com>\n"
+"PO-Revision-Date: 2026-12-03 02:51+0000\n"
+"Last-Translator: carrothu <carrothu-cn@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/vikdevelop/savedesktop/zh_Hans/>\n"
 "Language: zh_Hans\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.15-dev\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 msgid "Save"
 msgstr "保存"
@@ -26,21 +26,23 @@ msgid "Set the file name"
 msgstr "设置文件名"
 
 msgid "Reset app settings"
-msgstr ""
+msgstr "重置应用设置"
 
 msgid ""
 "You will lose all of the app's preferences and settings (e.g. periodic "
 "saving or synchronization settings). Your existing archives, whether stored "
 "in the cloud or locally, will remain unaffected."
 msgstr ""
+"你将丢失此应用的所有偏好设置和设置（例如定期保存或同步设置）。你现有的存档，"
+"无论存储在云端还是本地，都不会受到影响。"
 
 msgid "Select configuration items"
-msgstr ""
+msgstr "选择配置项"
 
 msgid ""
 "These settings are used for manual and periodic saves, imports, and "
 "synchronization."
-msgstr ""
+msgstr "这些设置用于手动保存和定期保存、导入以及同步。"
 
 msgid "Icons"
 msgstr "图标"
@@ -59,35 +61,37 @@ msgid "Extensions"
 msgstr "扩展"
 
 msgid "System settings"
-msgstr ""
+msgstr "系统设置"
 
 msgid "Desktop"
 msgstr "桌面"
 
 msgid "File manager bookmarks"
-msgstr ""
+msgstr "文件管理器书签"
 
 msgid "Custom folders and files"
-msgstr ""
+msgstr "自定义文件夹和文件"
 
 msgid ""
 "Select custom folders and files to include in the configuration archive."
-msgstr ""
+msgstr "选择要包含在配置存档中的自定义文件夹和文件。"
 
 msgid "Add folder"
-msgstr ""
+msgstr "添加文件夹"
 
 msgid "Add file"
-msgstr ""
+msgstr "添加文件"
 
 msgid "Remove"
-msgstr ""
+msgstr "删除"
 
 msgid ""
 "<i>Since you are using Flatpak, pay attention to the path format. <b>If the "
 "selected path begins at /run/user/</b>, it would be necessary to grant "
 "access to the folder you want to select.</i>"
 msgstr ""
+"<i>由于你使用的是 Flatpak，请注意路径格式。 <b>如果所选路径以 /run/user/ 开头"
+"，</b>则需要授予对你想要选择的文件夹的访问权限。</i>"
 
 msgid "Flatpak apps"
 msgstr "Flatpak 包"
@@ -99,13 +103,13 @@ msgid "User data of installed Flatpak apps"
 msgstr "使用已安装 Flatpak 程序的用户数据"
 
 msgid "Select Flatpak apps"
-msgstr ""
+msgstr "选择 Flatpak 应用"
 
 msgid "Keep existing Flatpak apps and data"
-msgstr ""
+msgstr "保留现有的 Flatpak 应用和数据"
 
 msgid "Installing your Flatpak apps..."
-msgstr ""
+msgstr "正在安装你的 Flatpak 应用……"
 
 msgid ""
 "You can continue using your computer; everything runs in the background. "
@@ -113,42 +117,45 @@ msgid ""
 "data is complete, a message will appear here and you’ll also see a system "
 "notification. You can also show the progress below."
 msgstr ""
+"你可以继续使用电脑；所有操作都在后台运行。当你的 Flatpak 应用以及（如适用）用"
+"户数据安装完成后，这里会显示一条消息，你也会收到系统通知。你也可以在下方查看"
+"进度。"
 
 msgid "Installation queue is empty. Nothing new to install."
-msgstr ""
+msgstr "安装队列为空。没有需要新安装的内容。"
 
 msgid "Copying the Flatpak's user data to ~/.var/app"
-msgstr ""
+msgstr "正在将 Flatpak 的用户数据复制到 ~/.var/app"
 
 msgid "✔ Copied Flatpak's user data"
-msgstr ""
+msgstr "✔ 已复制 Flatpak 的用户数据"
 
 msgid "Cleaning up orphaned user data..."
-msgstr ""
+msgstr "正在清理孤立的用户数据……"
 
 msgid "All useless apps and orphaned data have been removed"
-msgstr ""
+msgstr "所有无用应用和孤立数据均已移除"
 
 msgid "Installing {count} new apps"
-msgstr ""
+msgstr "正在安装 {count} 个新应用"
 
 msgid "{app} is already available in the system."
-msgstr ""
+msgstr "{app} 已在系统中可用。"
 
 msgid "↓ Installing {app} ({current}/{total})"
-msgstr ""
+msgstr "↓ 正在安装 {app}（{current}/{total}）"
 
 msgid "✔ Finished installing {app}"
-msgstr ""
+msgstr "✔ 已完成安装 {app}"
 
 msgid "✔ All operations have been completed successfully."
-msgstr ""
+msgstr "✔ 所有操作均已成功完成。"
 
 msgid "Your apps have been installed!"
-msgstr ""
+msgstr "你的应用已安装完成！"
 
 msgid "This window will be closed automatically in 2 minutes."
-msgstr ""
+msgstr "此窗口将在 2 分钟后自动关闭。"
 
 msgid "More options"
 msgstr "更多选项"
@@ -304,10 +311,10 @@ msgid "Cancel"
 msgstr "取消"
 
 msgid "Save Desktop Archive"
-msgstr ""
+msgstr "Save Desktop存档"
 
 msgid "This archive format is not supported."
-msgstr ""
+msgstr "不支持此存档格式。"
 
 # Translation key: importing_config_status
 msgid ""
@@ -330,6 +337,10 @@ msgid ""
 "<i>If your archive contains Flatpak apps, they will start installing after "
 "the next login.</i>"
 msgstr ""
+"<big><b>{}</b></big>\n"
+"你可以注销系统以使更改生效，或返回上一页稍后注销。\n"
+"\n"
+"<i>如果你的存档包含 Flatpak 应用，它们将在下次登录后开始安装。</i>"
 
 msgid "Back to previous page"
 msgstr "返回上一页"
@@ -472,12 +483,14 @@ msgid ""
 "backup schedule, archive name, and selected configuration items as the other "
 "computer with synchronization set up."
 msgstr ""
+"启用完整的双向同步，使此计算机能够使用与已设置同步的另一台计算机相同的备份计"
+"划、存档名称和所选配置项。"
 
 msgid "Keyboard shortcuts"
 msgstr "快捷键"
 
 msgid "Open the application wiki"
-msgstr "打开本应用使用说明（WIKI）"
+msgstr "打开应用 Wiki"
 
 msgid "Quit"
 msgstr "退出"
