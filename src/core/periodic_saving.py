@@ -87,7 +87,7 @@ class PeriodicBackups:
 
     # Call the command for making the archive
     def call_archive_command(self):
-        dir_path = f"{self.pbfolder}/{self.filename}.sd.zip"
+        dir_path = f"{self.pbfolder}/{self.filename}.sdar"
 
         Create(dir_path) # archive.py
 

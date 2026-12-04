@@ -101,9 +101,8 @@ class Unpack:
         
         if os.path.exists("dconf-settings.ini"):
             self._sanitize_dconf_dump(path="dconf-settings.ini")
-            self._replace_home_in_files(".", home)
-        else:
-            self._replace_home_in_files(".", home)
+
+        self._replace_home_in_files(".", home)
 
         Import() # de_config.py
 

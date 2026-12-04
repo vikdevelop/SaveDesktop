@@ -13,6 +13,7 @@ dt = datetime.now()
 class Syncing:
     def __init__(self, now):
         self.last_sync_date = self.load_last_sync_date()
+
         if not settings["file-for-syncing"]:
             print("Synchronization is not set up. Maybe you have not selected the cloud drive folder in the \"Connect to the cloud storage\" dialog?")
         else:
@@ -119,12 +120,23 @@ class Syncing:
         
     # Check, if the ZIP archive is encrypted or not
     def get_zip_file_status(self):
-        if any(z.flag_bits & 0x1 for z in zipfile.ZipFile(f'{settings["file-for-syncing"]}/{self.file}.sd.zip').infolist() if not z.filename.endswith("/")):
+        self.archive_extension = self._get_archive_extension()
+        if any(z.flag_bits & 0x1 for z in zipfile.ZipFile(f'{settings["file-for-syncing"]}/{self.file}.{self.archive_extension}').infolist() if not z.filename.endswith("/")):
             self.get_pwd_from_file()
         else:
             self.password = None
             self.call_archive_command()
     
+    # Get an archive extension (due to backward compatibility)
+    def _get_archive_extension(self):
+        if os.path.exists(f'{settings["file-for-syncing"]}/{self.file}.sd.zip'):
+            return "sd.zip"
+        elif os.path.exists(f'{settings["file-for-syncing"]}/{self.file}.sdar'):
+            return "sdar"
+        else:
+            subprocess.run(["notify-send", _("An error occured"), "The Save Desktop Archive has an unsupported extension or it doesn't exist!"])
+            raise AttributeError("The Save Desktop Archive has an unsupported extension or it doesn't exist!")
+
     # Get a password from the {DATA}/password file
     def get_pwd_from_file(self):
         def try_passwordstore():
@@ -165,7 +177,7 @@ class Syncing:
                 
     # Extract the configuration archive
     def call_archive_command(self):
-        dir_path = f"{settings['file-for-syncing']}/{self.file}.sd.zip"
+        dir_path = f"{settings['file-for-syncing']}/{self.file}.{self.archive_extension}"
 
         Unpack(dir_path) # archive.py
 

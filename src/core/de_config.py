@@ -58,7 +58,7 @@ def safe_copytree(src: str, dst: str):
 def is_drive_mounted(target_path: Path) -> bool:
     # It traverses the path from the destination toward the root (‘/’)
     for parent in [target_path, *target_path.parents]:
-        # Pokud narazí na mount point jiný než kořenový adresář '/'
+        # If it encounters a mount point other than the root directory '/'
         if parent.is_mount() and parent != Path("/"):
             return True
 
@@ -519,7 +519,5 @@ class Import:
                         env=env,
                         check=True
                     )
-
-            print("[OK] Imported system settings")
 
             print("[OK] Imported system settings")
