@@ -85,15 +85,6 @@ msgstr ""
 msgid "Remove"
 msgstr "Hapus"
 
-msgid ""
-"<i>Since you are using Flatpak, pay attention to the path format. <b>If the "
-"selected path begins at /run/user/</b>, it would be necessary to grant "
-"access to the folder you want to select.</i>"
-msgstr ""
-"<i>Karena Anda menggunakan Flatpak, perhatikan format jalur. <b>Jika jalur "
-"yang dipilih dimulai dari /run/user/</b>, Anda perlu memberikan akses ke "
-"folder yang ingin dipilih.</i>"
-
 msgid "Flatpak apps"
 msgstr "Aplikasi Flatpak"
 
@@ -553,6 +544,15 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "Kredit penerjemah"
+
+#~ msgid ""
+#~ "<i>Since you are using Flatpak, pay attention to the path format. <b>If "
+#~ "the selected path begins at /run/user/</b>, it would be necessary to "
+#~ "grant access to the folder you want to select.</i>"
+#~ msgstr ""
+#~ "<i>Karena Anda menggunakan Flatpak, perhatikan format jalur. <b>Jika "
+#~ "jalur yang dipilih dimulai dari /run/user/</b>, Anda perlu memberikan "
+#~ "akses ke folder yang ingin dipilih.</i>"
 
 #~ msgid "Custom folders"
 #~ msgstr "Folder kustom"

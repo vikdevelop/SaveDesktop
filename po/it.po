@@ -85,15 +85,6 @@ msgstr ""
 msgid "Remove"
 msgstr "Rimuovi"
 
-msgid ""
-"<i>Since you are using Flatpak, pay attention to the path format. <b>If the "
-"selected path begins at /run/user/</b>, it would be necessary to grant "
-"access to the folder you want to select.</i>"
-msgstr ""
-"<i>Dato che stai utilizzando Flatpak, presta attenzione al formato del "
-"percorso. <b>Se il percorso selezionato inizia in /run/user/</b>, sarà "
-"necessario concedere l'accesso alla cartella che desideri selezionare.</i>"
-
 msgid "Flatpak apps"
 msgstr "App flatpak"
 
@@ -555,6 +546,15 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "Albano Battistella https://github.com/albanobattistella"
+
+#~ msgid ""
+#~ "<i>Since you are using Flatpak, pay attention to the path format. <b>If "
+#~ "the selected path begins at /run/user/</b>, it would be necessary to "
+#~ "grant access to the folder you want to select.</i>"
+#~ msgstr ""
+#~ "<i>Dato che stai utilizzando Flatpak, presta attenzione al formato del "
+#~ "percorso. <b>Se il percorso selezionato inizia in /run/user/</b>, sarà "
+#~ "necessario concedere l'accesso alla cartella che desideri selezionare.</i>"
 
 #~ msgid "Custom folders"
 #~ msgstr "Cartelle personalizzate"

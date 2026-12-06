@@ -88,15 +88,6 @@ msgstr "Přidat soubor"
 msgid "Remove"
 msgstr "Odstranit"
 
-msgid ""
-"<i>Since you are using Flatpak, pay attention to the path format. <b>If the "
-"selected path begins at /run/user/</b>, it would be necessary to grant "
-"access to the folder you want to select.</i>"
-msgstr ""
-"<i>Jelikož používáte Flatpak, věnujte pozornost formátu cesty. <b>Pokud "
-"vybraná cesta začíná na /run/user/</b>, bude nutné udělit přístup k složce, "
-"kterou chcete vybrat.</i>"
-
 msgid "Flatpak apps"
 msgstr "Aplikace Flatpak"
 
@@ -549,6 +540,15 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "vikdevelop https://github.com/vikdevelop"
+
+#~ msgid ""
+#~ "<i>Since you are using Flatpak, pay attention to the path format. <b>If "
+#~ "the selected path begins at /run/user/</b>, it would be necessary to "
+#~ "grant access to the folder you want to select.</i>"
+#~ msgstr ""
+#~ "<i>Jelikož používáte Flatpak, věnujte pozornost formátu cesty. <b>Pokud "
+#~ "vybraná cesta začíná na /run/user/</b>, bude nutné udělit přístup k "
+#~ "složce, kterou chcete vybrat.</i>"
 
 #~ msgid "Custom folders"
 #~ msgstr "Vlastní složky"

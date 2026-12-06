@@ -92,15 +92,6 @@ msgstr "Lägg till fil"
 msgid "Remove"
 msgstr "Ta bort"
 
-msgid ""
-"<i>Since you are using Flatpak, pay attention to the path format. <b>If the "
-"selected path begins at /run/user/</b>, it would be necessary to grant "
-"access to the folder you want to select.</i>"
-msgstr ""
-"<i>Eftersom du använder Flatpak, var uppmärksam på sökvägsformatet. <b>Om "
-"den valda sökvägen börjar på /run/user/</b>, kommer det att vara nödvändigt "
-"att ge åtkomst till den mapp du vill välja.</i>"
-
 msgid "Flatpak apps"
 msgstr "Flatpak program"
 
@@ -557,6 +548,15 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "Luna Jernberg https://github.com/bittin/"
+
+#~ msgid ""
+#~ "<i>Since you are using Flatpak, pay attention to the path format. <b>If "
+#~ "the selected path begins at /run/user/</b>, it would be necessary to "
+#~ "grant access to the folder you want to select.</i>"
+#~ msgstr ""
+#~ "<i>Eftersom du använder Flatpak, var uppmärksam på sökvägsformatet. <b>Om "
+#~ "den valda sökvägen börjar på /run/user/</b>, kommer det att vara "
+#~ "nödvändigt att ge åtkomst till den mapp du vill välja.</i>"
 
 #~ msgid "Custom folders"
 #~ msgstr "Anpassade mappar"

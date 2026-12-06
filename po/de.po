@@ -91,15 +91,6 @@ msgstr "Datei hinzufügen"
 msgid "Remove"
 msgstr "Entfernen"
 
-msgid ""
-"<i>Since you are using Flatpak, pay attention to the path format. <b>If the "
-"selected path begins at /run/user/</b>, it would be necessary to grant "
-"access to the folder you want to select.</i>"
-msgstr ""
-"<i>Da Flatpak verwendet wird, bitte auf das Pfadformat achten. <b>Wenn der "
-"ausgewählte Pfad bei /run/user/ beginnt</b>, muss der Zugriff auf den Ordner "
-"gewährt werden, der ausgewählt werden soll.</i>"
-
 msgid "Flatpak apps"
 msgstr "Flatpak-Apps"
 
@@ -566,6 +557,15 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "Danksagungen an Übersetzer"
+
+#~ msgid ""
+#~ "<i>Since you are using Flatpak, pay attention to the path format. <b>If "
+#~ "the selected path begins at /run/user/</b>, it would be necessary to "
+#~ "grant access to the folder you want to select.</i>"
+#~ msgstr ""
+#~ "<i>Da Flatpak verwendet wird, bitte auf das Pfadformat achten. <b>Wenn "
+#~ "der ausgewählte Pfad bei /run/user/ beginnt</b>, muss der Zugriff auf den "
+#~ "Ordner gewährt werden, der ausgewählt werden soll.</i>"
 
 #~ msgid "Custom folders"
 #~ msgstr "Benutzerdefinierte Ordner"
