@@ -47,9 +47,18 @@ gettext.install('savedesktop', localedir)
 
 mime_files = []
 clean_argv = [sys.argv[0]]
+skip_next = False
+
+flags_with_path = ("--import-config", "--save-without-archive")
 
 for arg in sys.argv[1:]:
-    if arg.startswith('/'):
+    if skip_next:
+        clean_argv.append(arg)
+        skip_next = False
+    elif arg in flags_with_path:
+        clean_argv.append(arg)
+        skip_next = True
+    elif arg.startswith('/'):
         mime_files.append(arg)
     else:
         clean_argv.append(arg)
@@ -92,8 +101,15 @@ elif cmd.CFG_ARCHIVE_PATH: # import a configuration from a file, or folder
         raise FileNotFoundError(f"{dir_path} does not exist.")
 
     # Check, if the archive is encrypted or not
-    if dir_path.endswith(".sd.zip"):
-        if any(z.flag_bits & 0x1 for z in zipfile.ZipFile(f"{dir_path}").infolist() if not z.filename.endswith("/")):
+    if dir_path.endswith((".sdar", ".sd.zip")):
+        res = subprocess.run(
+            ["7z", "l", "-slt", "-p", dir_path],
+            capture_output=True,
+            text=True,
+            errors="replace"
+        )
+
+        if "Encrypted = +" in res.stdout or "Wrong password" in res.stderr:
             raise ValueError(f"Encrypted archives are not supported in this mode")
 
     Unpack(dir_path) # archive.py
