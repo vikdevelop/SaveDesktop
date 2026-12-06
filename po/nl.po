@@ -85,15 +85,6 @@ msgstr ""
 msgid "Remove"
 msgstr "Verwijderen"
 
-msgid ""
-"<i>Since you are using Flatpak, pay attention to the path format. <b>If the "
-"selected path begins at /run/user/</b>, it would be necessary to grant "
-"access to the folder you want to select.</i>"
-msgstr ""
-"<i>U maakt gebruik van Flatpak, dus is het van belang op te letten op de "
-"locatie. <b>Als die begint met /run/user/</b>, is het nodig om toestemming "
-"tot de toe te voegen map te verlenen.</i>"
-
 msgid "Flatpak apps"
 msgstr "Flatpakprogramma's"
 
@@ -547,6 +538,15 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "https://github.com/Vistaus"
+
+#~ msgid ""
+#~ "<i>Since you are using Flatpak, pay attention to the path format. <b>If "
+#~ "the selected path begins at /run/user/</b>, it would be necessary to "
+#~ "grant access to the folder you want to select.</i>"
+#~ msgstr ""
+#~ "<i>U maakt gebruik van Flatpak, dus is het van belang op te letten op de "
+#~ "locatie. <b>Als die begint met /run/user/</b>, is het nodig om "
+#~ "toestemming tot de toe te voegen map te verlenen.</i>"
 
 #~ msgid "Custom folders"
 #~ msgstr "Zelfgekozen mappen"

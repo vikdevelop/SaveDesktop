@@ -85,14 +85,6 @@ msgstr "添加文件"
 msgid "Remove"
 msgstr "删除"
 
-msgid ""
-"<i>Since you are using Flatpak, pay attention to the path format. <b>If the "
-"selected path begins at /run/user/</b>, it would be necessary to grant "
-"access to the folder you want to select.</i>"
-msgstr ""
-"<i>由于你使用的是 Flatpak，请注意路径格式。 <b>如果所选路径以 /run/user/ 开头"
-"，</b>则需要授予对你想要选择的文件夹的访问权限。</i>"
-
 msgid "Flatpak apps"
 msgstr "Flatpak 包"
 
@@ -524,6 +516,14 @@ msgstr ""
 
 msgid "Translator credits"
 msgstr "译者github链接"
+
+#~ msgid ""
+#~ "<i>Since you are using Flatpak, pay attention to the path format. <b>If "
+#~ "the selected path begins at /run/user/</b>, it would be necessary to "
+#~ "grant access to the folder you want to select.</i>"
+#~ msgstr ""
+#~ "<i>由于你使用的是 Flatpak，请注意路径格式。 <b>如果所选路径以 /run/user/ "
+#~ "开头，</b>则需要授予对你想要选择的文件夹的访问权限。</i>"
 
 #~ msgid "Save Desktop files"
 #~ msgstr "Save Desktop文件"
