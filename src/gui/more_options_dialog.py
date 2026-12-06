@@ -1,11 +1,13 @@
 import gi, os
 gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
-from gi.repository import Gtk, Adw
+gi.require_version('Xdp', '1.0')
+from gi.repository import Gtk, Adw, Xdp
 from threading import Thread
 from savedesktop.globals import *
 from savedesktop.core.password_store import PasswordStore
 from savedesktop.core.synchronization_setup import set_up_auto_mount, create_savedesktop_json
+from savedesktop.gui.portal_dialog import open_portal_dialog
 
 class MoreOptionsDialog(Adw.AlertDialog):
     def __init__(self, parent):
@@ -161,22 +163,16 @@ class MoreOptionsDialog(Adw.AlertDialog):
     # Open the file chooser dialog for selecting  the periodic saving folder
     # by calling the MainWindow's method (self.parent)
     def _open_file_dialog(self, w):
-        self.__select_pb_folder()
+        open_portal_dialog(
+            parent_window=self.parent,
+            title=_("Choose another folder"),
+            on_selected_callback=self.__pb_folder_selected,
+            flags=Xdp.OpenFileFlags.DIRECTORY
+        )
 
     # Select folder for periodic saving
-    def __select_pb_folder(self):
-        def save_selected(source, res, data):
-            try:
-                folder = source.select_folder_finish(res)
-            except:
-                return
-            self.folder_pb = folder.get_path()
-            self.dirRow.set_subtitle(f"{self.folder_pb}")
-
-        self.pb_chooser = Gtk.FileDialog.new()
-        self.pb_chooser.set_modal(True)
-        self.pb_chooser.set_title(_("Choose custom folder for periodic saving"))
-        self.pb_chooser.select_folder(self.parent, None, save_selected, None)
+    def __pb_folder_selected(self, folder_path):
+        self.dirRow.set_subtitle(str(folder_path))
 
     # Reset the file name format entry to the default value
     def _reset_fileformat(self, w):

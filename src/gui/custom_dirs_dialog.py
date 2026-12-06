@@ -1,8 +1,11 @@
 import gi, sys, os, subprocess
 gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
-from gi.repository import Gtk, Adw, Gio, GLib, Pango
+gi.require_version('Xdp', '1.0')
+gi.require_version('XdpGtk4', '1.0')
+from gi.repository import Gtk, Adw, Gio, GLib, Pango, Xdp, XdpGtk4
 from savedesktop.globals import *
+from savedesktop.gui.portal_dialog import open_portal_dialog
 
 # dialog for showing custom dirs
 class CustomDirsDialog(Adw.AlertDialog):
@@ -12,12 +15,8 @@ class CustomDirsDialog(Adw.AlertDialog):
         self.items_list = items_list if items_list is not None else []
         self.old_settings = settings["custom-dirs"]
 
-        self.subtitle = f'{_("Select custom folders and files to include in the configuration archive.")}'
-        if flatpak:
-            self.subtitle += f'\n{_("<i>Since you are using Flatpak, pay attention to the path format. <b>If the selected path begins at /run/user/</b>, it would be necessary to grant access to the folder you want to select.</i>")} <a href="https://linuxconfig.org/how-to-manage-flatpaks-privileges-with-flatseal">{_("Learn more")}</a>'
-
         self.set_heading(_("Custom folders and files"))
-        self.set_body(self.subtitle)
+        self.set_body(_("Select custom folders and files to include in the configuration archive."))
         self.set_body_use_markup(True)
 
         # add the Cancel button
@@ -94,36 +93,20 @@ class CustomDirsDialog(Adw.AlertDialog):
         self.add_box.append(self.add_file_row)
 
     def _show_folders_dialog(self, w):
-        def set_selected(source, res, data):
-            try:
-                folder = source.select_folder_finish(res)
-            except GLib.Error:
-                return # User cancelled selection
-
-            folder_path = folder.get_path()
-
-            self._add_new_path(folder_path)
-
-        self.file_chooser = Gtk.FileDialog.new()
-        self.file_chooser.set_modal(True)
-        self.file_chooser.set_title(_("Choose another folder"))
-        self.file_chooser.select_folder(self.parent, None, set_selected, None)
+        open_portal_dialog(
+            parent_window=self.parent,
+            title=_("Choose another folder"),
+            on_selected_callback=self._add_new_path,
+            flags=Xdp.OpenFileFlags.DIRECTORY
+        )
 
     def _show_files_dialog(self, w):
-        def set_selected(source, res, data):
-            try:
-                file = source.open_finish(res)
-            except GLib.Error:
-                return # User cancelled selection
-
-            folder_path = file.get_path()
-
-            self._add_new_path(folder_path)
-
-        self.file_chooser = Gtk.FileDialog.new()
-        self.file_chooser.set_modal(True)
-        self.file_chooser.set_title(_("Choose another folder"))
-        self.file_chooser.open(self.parent, None, set_selected, None)
+        open_portal_dialog(
+            parent_window=self.parent,
+            title=_("Choose another folder"),
+            on_selected_callback=self._add_new_path,
+            flags=Xdp.OpenFileFlags.NONE
+        )
 
     def _add_new_path(self, folder_path):
         del_button = Gtk.Button.new_from_icon_name("user-trash-symbolic")
@@ -131,9 +114,6 @@ class CustomDirsDialog(Adw.AlertDialog):
         del_button.set_tooltip_text(_("Remove"))
         del_button.set_valign(Gtk.Align.CENTER)
         del_button.connect("clicked", self._remove_folder)
-
-        if "/run/user" in folder_path:
-            folder_path = f"<span color='orange'>{folder_path}</span>"
 
         row = Adw.ActionRow.new()
         row.set_title(folder_path)
@@ -145,8 +125,6 @@ class CustomDirsDialog(Adw.AlertDialog):
         except AttributeError:
             self._activate_folders_list()
             self.flow_box.append(row)
-            self.box.remove(self.button)
-            self.box.append(self.button)
 
     def load_folders(self):
         while child := self.flow_box.get_first_child():
@@ -163,9 +141,6 @@ class CustomDirsDialog(Adw.AlertDialog):
             del_button.set_valign(Gtk.Align.CENTER)
 
             del_button.connect("clicked", self._remove_folder)
-
-            if "/run/user" in folder:
-                folder = f"<span color='orange'>{folder}</span>"
 
             row = Adw.ActionRow.new()
             row.set_title(folder)

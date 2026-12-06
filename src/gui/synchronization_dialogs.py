@@ -1,11 +1,13 @@
 import gi, sys, subprocess, os, locale
 gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
+gi.require_version('Xdp', '1.0')
 from threading import Thread
-from gi.repository import Gtk, Gdk, Adw, GLib, Gio
+from gi.repository import Gtk, Gdk, Adw, GLib, Gio, Xdp
 from savedesktop.globals import *
 from savedesktop.core.synchronization_setup import check_fs, create_savedesktop_json, set_up_auto_mount
 from savedesktop.core.periodic_saving import PeriodicBackups
+from savedesktop.gui.portal_dialog import open_portal_dialog
 
 class InitSetupDialog(Adw.AlertDialog):
     def __init__(self, parent):
@@ -105,18 +107,15 @@ class InitSetupDialog(Adw.AlertDialog):
 
     # Select folder for periodic saving
     def _select_pb_folder(self):
-        def save_selected(source, res, data):
-            try:
-                folder = source.select_folder_finish(res)
-            except:
-                return
-            self.folder_pb = folder.get_path()
-            settings["periodic-saving-folder"] = self.folder_pb
+        open_portal_dialog(
+            parent_window=self.parent,
+            title=_("Choose custom folder for periodic saving"),
+            on_selected_callback=self.__folder_selected,
+            flags=Xdp.OpenFileFlags.DIRECTORY
+        )
 
-        self.pb_chooser = Gtk.FileDialog.new()
-        self.pb_chooser.set_modal(True)
-        self.pb_chooser.set_title(_("Choose custom folder for periodic saving"))
-        self.pb_chooser.select_folder(self.parent, None, save_selected, None)
+    def __folder_selected(self, folder_path):
+        settings["periodic-saving-folder"] = folder_path
 
     # Set the Rclone setup command
     def _get_service(self, comborow, GParamObject):
@@ -425,21 +424,18 @@ class CloudDialog(Adw.AlertDialog):
 
     # Select folder for syncing the configuration with other computers in the network
     def select_folder_to_sync(self, w):
-        def set_selected(source, res, data):
-            try:
-                folder = source.select_folder_finish(res)
-            except:
-                return
-            self.sync_folder = folder.get_path()
-            settings["file-for-syncing"] = self.sync_folder if settings["first-synchronization-setup"] else settings["file-for-syncing"]
-            self.cfileRow.set_subtitle(self.sync_folder) if hasattr(self, 'cfileRow') else None
-            if hasattr(self, 'cloudDialog'):
-                self.cloudDialog.set_response_enabled('ok', True) if not self.psyncRow.get_selected_item().get_string() == _("Never") else None
+        open_portal_dialog(
+            parent_window=self.parent,
+            title=_("Select the cloud drive folder"),
+            on_selected_callback=self._cloud_folder_selected,
+            flags=Xdp.OpenFileFlags.DIRECTORY
+        )
 
-        self.sync_folder_chooser = Gtk.FileDialog.new()
-        self.sync_folder_chooser.set_modal(True)
-        self.sync_folder_chooser.set_title(_("Select the cloud drive folder"))
-        self.sync_folder_chooser.select_folder(self.parent, None, set_selected, None)
+    def _cloud_folder_selected(self, folder_path):
+        settings["file-for-syncing"] = folder_path if settings["first-synchronization-setup"] else settings["file-for-syncing"]
+        self.cfileRow.set_subtitle(folder_path) if hasattr(self, 'cfileRow') else None
+        if hasattr(self, 'cloudDialog'):
+            self.cloudDialog.set_response_enabled('ok', True) if not self.psyncRow.get_selected_item().get_string() == _("Never") else None
 
     def reset_cloud_folder(self, w):
         self.cfileRow.set_subtitle("")

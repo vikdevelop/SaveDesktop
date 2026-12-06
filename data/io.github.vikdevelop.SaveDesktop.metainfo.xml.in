@@ -72,6 +72,7 @@
             <ul>
               <li>Added support for Phosh DE</li>
               <li>Added an option for selecting custom files (#550)</li>
+              <li>Improved file or folder selection; from now on it's not necessary to use Flatseal to allow permissions for selected paths</li>
               <li>Added an option for reseting Save Desktop configuration to default values (#549)</li>
               <li>Improved selection of Flatpak applications, which can now be selected even if the ~/.var/app directory is empty (#548)</li>
               <li>Transitioned from .sd.zip to the new .sdar extension. The internal structure remains unchanged, allowing older files to be simply renamed</li>
