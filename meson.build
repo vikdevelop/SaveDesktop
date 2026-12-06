@@ -1,5 +1,5 @@
 project('savedesktop',
-          version: '4.2-beta',
+          version: '4.2',
     meson_version: '>= 1.0.0',
   default_options: [ 'warning_level=2', 'werror=false', ],
 )
