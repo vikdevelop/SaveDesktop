@@ -121,7 +121,15 @@ class Syncing:
     # Check, if the ZIP archive is encrypted or not
     def get_zip_file_status(self):
         self.archive_extension = self._get_archive_extension()
-        if any(z.flag_bits & 0x1 for z in zipfile.ZipFile(f'{settings["file-for-syncing"]}/{self.file}.{self.archive_extension}').infolist() if not z.filename.endswith("/")):
+        self.sync_path = f'{settings["file-for-syncing"]}/{self.file}.{self.archive_extension}'
+        res = subprocess.run(
+            ["7z", "l", "-slt", "-p", self.sync_path],
+            capture_output=True,
+            text=True,
+            errors="replace"
+        )
+
+        if "Encrypted = +" in res.stdout or "Wrong password" in res.stderr:
             self.get_pwd_from_file()
         else:
             self.password = None

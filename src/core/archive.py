@@ -37,6 +37,50 @@ def remove_temp_file():
 
 password = get_password()
 
+def verify_archive_password(file_path: str, password: str) -> None:
+    if not password:
+        return
+
+    # 1. We'll determine the path to the first truly encrypted file (Encrypted = +)
+    list_res = subprocess.run(
+        ['7z', 'l', '-slt', '-p', file_path],
+        capture_output=True, text=True, errors="replace"
+    )
+
+    # If the archive's header (file names) is also encrypted, we can tell right away here
+    if "Wrong password" in list_res.stderr or "Can't open encrypted archive" in list_res.stderr:
+        # Let's try to open the header with the specified password
+        header_test = subprocess.run(
+            ['7z', 'l', f'-p{password}', file_path],
+            capture_output=True, text=True, errors="replace"
+        )
+        if header_test.returncode != 0:
+            raise ValueError("Wrong password")
+        return
+
+    first_encrypted_file = None
+    current_path = None
+    for line in list_res.stdout.splitlines():
+        if line.startswith("Path = "):
+            current_path = line[7:]
+        elif line == "Encrypted = +" and current_path:
+            first_encrypted_file = current_path
+            break
+
+    # If there are no password-protected files in the archive, there is nothing to verify
+    if not first_encrypted_file:
+        return
+
+    # 2. We will test ONLY this one specific encrypted file
+    test_res = subprocess.run(
+        ['7z', 't', f'-p{password}', file_path, first_encrypted_file],
+        capture_output=True, text=True, errors="replace"
+    )
+
+    if test_res.returncode != 0:
+        first_error = next((l for l in test_res.stderr.splitlines() if "Wrong password" in l), None)
+        raise ValueError(first_error or "Wrong password")
+
 class Create:
     def __init__(self, dir_path):
         self.path_with_filename = dir_path
@@ -181,13 +225,10 @@ class Unpack:
         if password:
             # Check, if the password for archive is correct or not
             try:
-                subprocess.run(
-                    ['7z', 'e', '-so', f'-p{password}' if password else '', self.path_with_filename, 'dconf-settings.ini'],
-                    capture_output=True, text=True, check=True
-                )
-            except subprocess.CalledProcessError as e:
+                verify_archive_password(self.path_with_filename, password)
+            except ValueError as e:
                 self.__handle_sync_error()
-                first_error = next((l for l in e.stderr.splitlines() if "Wrong password" in l), None)
+                first_error = e
                 raise ValueError(first_error or "Wrong password")
             print("Checking password is completed.")
 

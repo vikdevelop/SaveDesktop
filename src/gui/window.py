@@ -532,11 +532,14 @@ class MainWindow(Adw.ApplicationWindow):
         self._check_enc_status()
 
     def _check_enc_status(self):
-        try:
-            status = any(z.flag_bits & 0x1 for z in zipfile.ZipFile(self.path_to_import).infolist() if not z.filename.endswith("/"))
-        except:
-            status = False
-        if status == True:
+        res = subprocess.run(
+            ["7z", "l", "-slt", "-p", self.path_to_import],
+            capture_output=True,
+            text=True,
+            errors="replace"
+            )
+
+        if "Encrypted = +" in res.stdout or "Wrong password" in res.stderr:
             GLib.idle_add(self.check_password_dialog)
         else:
             self._show_items_dialog()
