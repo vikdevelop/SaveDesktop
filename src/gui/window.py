@@ -466,11 +466,13 @@ class MainWindow(Adw.ApplicationWindow):
         return ''.join(password)
 
     # dialog for entering password of the archive
-    def check_password_dialog(self):
+    def check_password_dialog(self, wrong=False):
         # Dialog itself
         self.checkDialog = Adw.AlertDialog.new()
         self.checkDialog.set_heading(_("Unlock the archive with a password"))
         self.checkDialog.set_body(_("Enter the password below to unlock the archive with your configuration. If you have forgotten it, you will not be able to unzip the archive and start importing your configuration."))
+        if wrong:
+            self.checkDialog.set_body(_("Wrong password. Please try again."))
         self.checkDialog.choose(self, None, None, None)
         self.checkDialog.add_response("cancel", _("Cancel"))
         self.checkDialog.add_response("ok", _("Apply"))
@@ -488,6 +490,18 @@ class MainWindow(Adw.ApplicationWindow):
             self.checkDialog.set_response_enabled("ok", False)
             with open(f"{CACHE}/temp_file", "w") as tmp:
                 tmp.write(self.checkEntry.get_text())
+
+            # Reject a wrong password before showing the item selection
+            from savedesktop.core.archive import verify_archive_password
+            password = self.checkEntry.get_text().strip()
+            try:
+                if not password:
+                    raise ValueError("Wrong password")
+                verify_archive_password(self.path_to_import, password)
+            except ValueError:
+                os.remove(f"{CACHE}/temp_file")
+                self.check_password_dialog(wrong=True)
+                return
 
             self._show_items_dialog()
 
@@ -594,8 +608,15 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _extract_flatpak_data_archive(self):
         try:
-            subprocess.run(["7z", "x", self.archive_name, "Flatpak_Apps/installed_flatpaks.sh", f"-o{CACHE}/workspace"])
-            subprocess.run(["7z", "x", self.archive_name, "Flatpak_Apps/installed_user_flatpaks.sh", f"-o{CACHE}/workspace"])
+            # Password entered in the UI (empty for unencrypted archives)
+            password = ""
+            if os.path.exists(f"{CACHE}/temp_file"):
+                with open(f"{CACHE}/temp_file") as f:
+                    password = f.read().strip()
+
+            # Send the password on stdin to keep it out of the process list
+            for name in ("installed_flatpaks.sh", "installed_user_flatpaks.sh"):
+                subprocess.run(["7z", "x", "-y", self.archive_name, f"Flatpak_Apps/{name}", f"-o{CACHE}/workspace"], input=f"{password}\n", text=True)
 
             # Load and extract user Flatpaks
             with open(f"{CACHE}/workspace/Flatpak_Apps/installed_user_flatpaks.sh") as fl_user:
