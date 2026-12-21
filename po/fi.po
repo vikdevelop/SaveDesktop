@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: savedesktop\n"
 "POT-Creation-Date: 2025-09-03 19:10\n"
-"PO-Revision-Date: 2026-07-30 14:01+0000\n"
-"Last-Translator: Jiri Grönroos <jiri.gronroos@iki.fi>\n"
+"PO-Revision-Date: 2026-12-22 00:39+0000\n"
+"Last-Translator: Jiri Grönroos <artnay@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Finnish <https://hosted.weblate.org/projects/vikdevelop/"
 "savedesktop/fi/>\n"
 "Language: fi\n"
@@ -14,19 +14,19 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Save"
 msgstr "Tallenna"
 
 msgid "Save the current configuration"
-msgstr "Tallenna nykyiset määritykset"
+msgstr "Tallenna nykyinen määritys"
 
 msgid "Set the file name"
 msgstr "Aseta tiedostonimi"
 
 msgid "Reset app settings"
-msgstr ""
+msgstr "Palauta sovelluksen oletusasetukset"
 
 msgid ""
 "You will lose all of the app's preferences and settings (e.g. periodic "
@@ -61,7 +61,7 @@ msgid "Extensions"
 msgstr "Laajennukset"
 
 msgid "System settings"
-msgstr ""
+msgstr "Järjestelmän asetukset"
 
 msgid "Desktop"
 msgstr "Työpöytä"
@@ -70,17 +70,17 @@ msgid "File manager bookmarks"
 msgstr "Tiedostonhallinnan kirjanmerkit"
 
 msgid "Custom folders and files"
-msgstr ""
+msgstr "Mukautetut kansiot ja tiedostot"
 
 msgid ""
 "Select custom folders and files to include in the configuration archive."
-msgstr ""
+msgstr "Valitse määritysarkistoon sisällytettävät kansiot ja tiedostot."
 
 msgid "Add folder"
 msgstr "Lisää kansio"
 
 msgid "Add file"
-msgstr ""
+msgstr "Lisää tiedosto"
 
 msgid "Remove"
 msgstr "Poista"
@@ -301,10 +301,10 @@ msgid "Cancel"
 msgstr "Peru"
 
 msgid "Save Desktop Archive"
-msgstr ""
+msgstr "Save Desktop -arkisto"
 
 msgid "This archive format is not supported."
-msgstr ""
+msgstr "Tämä arkistomuoto ei ole tuettu."
 
 # Translation key: importing_config_status
 msgid ""
