@@ -89,15 +89,20 @@ class Create:
 
     def start_saving(self):
         cleanup_cache_dir()
-        Save() # de_config.py
+        try:
+            Save() # de_config.py
 
-        # In the periodic saving mode, it's not allowed to save the
-        # configuration without creating the archive
-        if not self.path_with_filename.endswith(".sdar"):
-            print("Moving the configuration to the user-defined directory")
-            self._copy_config_to_folder()
-        else:
-            self._create_archive()
+            # In the periodic saving mode, it's not allowed to save the
+            # configuration without creating the archive
+            if not self.path_with_filename.endswith(".sdar"):
+                print("Moving the configuration to the user-defined directory")
+                self._copy_config_to_folder()
+            else:
+                self._create_archive()
+        finally:
+            # The temporary copies can take as much space as the saved data
+            os.chdir(CACHE)
+            shutil.rmtree(TEMP_CACHE, ignore_errors=True)
 
         print("Configuration saved successfully.")
         remove_temp_file()
