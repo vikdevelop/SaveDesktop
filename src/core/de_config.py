@@ -106,16 +106,27 @@ def import_icons():
         print("[OK] Importing icons")
 
 def save_flatpak_data():
-    blacklist = settings["disabled-flatpak-apps-data"]
+    if not os.path.isdir(f"{home}/.var/app"):
+        print(f"[SKIP] Directory not found: {home}/.var/app")
+        return
 
-    cmd = ["tar", "-czf", "Flatpak_Apps/flatpak-apps-data.tgz", "--exclude=*/cache"]
+    blacklist = settings["disabled-flatpak-apps-data"]
+    os.makedirs("Flatpak_Apps", exist_ok=True)
+
+    # Unreadable files are skipped with a warning instead of failing the archive
+    cmd = ["tar", "--ignore-failed-read", "-czf", "Flatpak_Apps/flatpak-apps-data.tgz", "--exclude=*/cache"]
 
     for app in blacklist:
         cmd.append(f"--exclude={app}")
 
     cmd.extend(["-C", f"{home}/.var", "app"])
 
-    subprocess.run(cmd)
+    proc = subprocess.run(cmd)
+
+    # Exit code 1 means a file changed while being read, e.g. by a running app
+    if proc.returncode not in (0, 1):
+        raise OSError(f"tar failed with exit code {proc.returncode} while saving Flatpak app data")
+
     print("[OK] Saving Flatpak app data")
 
 def export_flatpaks(path, output_file, install_type):
