@@ -1,4 +1,4 @@
-import os, sys, shutil, subprocess, argparse, re
+import os, sys, shutil, subprocess, argparse, re, tempfile
 from savedesktop.globals import *
 from savedesktop.core.password_store import PasswordStore
 from savedesktop.core.de_config import Save, Import
@@ -6,7 +6,7 @@ from savedesktop.core.de_config import Save, Import
 TEMP_CACHE = f"{CACHE}/workspace"
 temp_file = f"{CACHE}/temp_file"
 
-# Cleanup the cache dir before saving
+# Prepare the workspace for importing
 def cleanup_cache_dir():
     print("Cleaning up the cache directory")
     # The workspace path can be left behind as a file or a symlink instead of a
@@ -88,34 +88,41 @@ class Create:
         self.start_saving()
 
     def start_saving(self):
-        cleanup_cache_dir()
-        try:
-            Save() # de_config.py
+        # The Flatpak installer may still need the import workspace at login.
+        # Only remove files created by this save.
+        previous_dir = os.getcwd()
+        with tempfile.TemporaryDirectory(dir=CACHE, prefix="save-") as save_dir:
+            try:
+                os.chdir(save_dir)
+                Save() # de_config.py
+            finally:
+                os.chdir(previous_dir)
 
-            # In the periodic saving mode, it's not allowed to save the
-            # configuration without creating the archive
-            if not self.path_with_filename.endswith(".sdar"):
-                print("Moving the configuration to the user-defined directory")
-                self._copy_config_to_folder()
+            # Resolve relative output paths from the caller's directory.
+            if self.path_with_filename.endswith(".sdar"):
+                self._create_archive(save_dir)
             else:
-                self._create_archive()
-        finally:
-            # The temporary copies can take as much space as the saved data
-            os.chdir(CACHE)
-            shutil.rmtree(TEMP_CACHE, ignore_errors=True)
+                print("Moving the configuration to the user-defined directory")
+                self._copy_config_to_folder(save_dir)
 
         print("Configuration saved successfully.")
         remove_temp_file()
 
     # Copy the configuration folder to the user-defined directory
-    def _copy_config_to_folder(self):
+    def _copy_config_to_folder(self, save_dir):
         if os.path.exists(self.path_with_filename):
+            # Never replace the caller's directory or a pending import.
+            target = os.path.realpath(self.path_with_filename)
+            workspace = os.path.realpath(TEMP_CACHE)
+            if (os.path.commonpath([target, os.getcwd()]) == target or
+                    os.path.commonpath([target, workspace]) in (target, workspace)):
+                raise OSError("Cannot replace the working directory or import workspace")
             shutil.rmtree(self.path_with_filename)
 
-        shutil.move(TEMP_CACHE, self.path_with_filename)
+        shutil.move(save_dir, self.path_with_filename)
 
     # Create a new ZIP archive with 7-Zip
-    def _create_archive(self):
+    def _create_archive(self, save_dir):
         cmd = ['7z', 'a', '-snL', '-mx=3', '-x!*.zip', '-x!saving_status']
 
         if settings["enable-encryption"] or os.path.exists(f"{CACHE}/pb"):
@@ -126,7 +133,7 @@ class Create:
 
         cmd.extend(['cfg.sdar', '.'])
 
-        proc = subprocess.run(cmd, capture_output=True, text=True)
+        proc = subprocess.run(cmd, cwd=save_dir, capture_output=True, text=True)
         print(proc.stdout)
 
         if proc.returncode not in (0, 1):
@@ -136,7 +143,7 @@ class Create:
             print("7z finished with warnings:", proc.stderr)
 
         print("Moving the configuration archive to the user-defined directory")
-        shutil.copyfile('cfg.sdar', self.path_with_filename)
+        shutil.copyfile(os.path.join(save_dir, 'cfg.sdar'), self.path_with_filename)
 
 class Unpack:
     def __init__(self, dir_path):

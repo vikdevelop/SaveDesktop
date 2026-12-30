@@ -177,18 +177,19 @@ class WorkspaceCleanupTest(_TempDirTest):
         self.returncode = 0
 
     def _fake_save(self):
+        self.save_dir = Path.cwd()
         os.mkdir("Flatpak_Apps")
         Path("Flatpak_Apps/flatpak-apps-data.tgz").write_text("data")
 
     def _fake_7z(self, cmd, **kwargs):
-        Path("cfg.sdar").write_text("archive")
+        (Path(kwargs.get("cwd", ".")) / "cfg.sdar").write_text("archive")
         return subprocess.CompletedProcess(cmd, self.returncode, "", "")
 
     def test_workspace_is_removed_after_saving(self):
         ARCHIVE.Create(str(self.tmp / "backup.sdar"))
 
         self.assertEqual((self.tmp / "backup.sdar").read_text(), "archive")
-        self.assertFalse(self.workspace.exists())
+        self.assertFalse(self.save_dir.exists())
 
     def test_workspace_is_removed_when_7z_fails(self):
         self.returncode = 2
@@ -197,14 +198,66 @@ class WorkspaceCleanupTest(_TempDirTest):
             ARCHIVE.Create(str(self.tmp / "backup.sdar"))
 
         self.assertFalse((self.tmp / "backup.sdar").exists())
-        self.assertFalse(self.workspace.exists())
+        self.assertFalse(self.save_dir.exists())
+
+    def test_save_preserves_pending_flatpak_restore(self):
+        # The installer reads these files on the next login.
+        data = self.workspace / "Flatpak_Apps/flatpak-apps-data.tgz"
+        installer = self.workspace / "flatpaks_installer.py"
+        prefs = self.workspace / "flatpak-prefs.json"
+
+        for status in (0, 2):
+            with self.subTest(status=status):
+                data.parent.mkdir(parents=True, exist_ok=True)
+                data.write_bytes(b"pending restore")
+                installer.write_text("installer")
+                prefs.write_text("{}")
+                self.returncode = status
+                output = self.tmp / f"backup-{status}.sdar"
+                if status:
+                    with self.assertRaises(OSError):
+                        ARCHIVE.Create(str(output))
+                else:
+                    ARCHIVE.Create(str(output))
+
+                self.assertFalse(self.save_dir.exists())
+                self.assertEqual(data.read_bytes(), b"pending restore")
+                self.assertEqual(installer.read_text(), "installer")
+                self.assertEqual(prefs.read_text(), "{}")
+
+    def test_cleanup_when_collecting_files_fails(self):
+        def fail_after_writing_data():
+            self._fake_save()
+            raise OSError("tar failed")
+
+        with mock.patch.object(ARCHIVE, "Save", fail_after_writing_data):
+            with self.assertRaisesRegex(OSError, "tar failed"):
+                ARCHIVE.Create(str(self.tmp / "backup.sdar"))
+
+        self.assertEqual(Path.cwd(), self.tmp)
+        self.assertFalse(self.save_dir.exists())
+
+    def test_relative_archive_is_saved_outside_the_temporary_directory(self):
+        ARCHIVE.Create("backup.sdar")
+        self.assertEqual((self.tmp / "backup.sdar").read_text(), "archive")
+        self.assertFalse(self.save_dir.exists())
+
+    def test_folder_cannot_replace_the_pending_import(self):
+        self.workspace.mkdir()
+        installer = self.workspace / "flatpaks_installer.py"
+        installer.write_text("installer")
+        with self.assertRaises(OSError):
+            ARCHIVE.Create(str(self.workspace))
+
+        self.assertEqual(installer.read_text(), "installer")
+        self.assertFalse(self.save_dir.exists())
 
     def test_folder_mode_keeps_the_saved_files(self):
-        ARCHIVE.Create(str(self.tmp / "Configuration"))
+        ARCHIVE.Create("Configuration")
 
         saved = self.tmp / "Configuration" / "Flatpak_Apps/flatpak-apps-data.tgz"
         self.assertEqual(saved.read_text(), "data")
-        self.assertFalse(self.workspace.exists())
+        self.assertFalse(self.save_dir.exists())
 
 
 if __name__ == "__main__":
